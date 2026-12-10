@@ -1,0 +1,81 @@
+{
+  "modul": "Praktikum: Kryoskopie",
+  "einleitung": "Gefrierpunktserniedrigung, Bestimmung molarer Massen und van-'t-Hoff-Faktor. Die Zahlenwerte sind selbst gewählte Beispielwerte. Tipp: Das Ergebnis von Aufgabe 2 kannst du im Werkzeug „Stoffsuche“ einem Stoff zuordnen.",
+  "aufgaben": [
+    {
+      "id": "kr-01",
+      "titel": "Gefrierpunktserniedrigung einer Glucoselösung",
+      "text": "Eine wässrige Glucoselösung hat die Molalität b = 0,150 mol/kg. Für Wasser gilt K_f = 1,86 K·kg/mol.",
+      "frage": "Um wie viel Kelvin sinkt der Gefrierpunkt?",
+      "antwort": 0.279,
+      "einheit": "K",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "ΔT = K_f · b (Glucose dissoziiert nicht, i = 1).",
+        "ΔT = 1,86 K·kg/mol · 0,150 mol/kg ≈ 0,279 K."
+      ]
+    },
+    {
+      "id": "kr-02",
+      "titel": "Molare Masse einer unbekannten Substanz",
+      "text": "2,50 g einer unbekannten Substanz werden in 50,0 g Cyclohexan gelöst (K_f = 20,0 K·kg/mol). Der Gefrierpunkt sinkt um 5,21 K.",
+      "frage": "Welche molare Masse hat die Substanz?",
+      "antwort": 191.9,
+      "einheit": "g/mol",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Molalität: b = ΔT / K_f = 5,21 K / 20,0 K·kg/mol ≈ 0,2605 mol/kg.",
+        "Stoffmenge: n = b · m(LM) = 0,2605 mol/kg · 0,0500 kg ≈ 0,01303 mol.",
+        "M = m / n = 2,50 g / 0,01303 mol ≈ 191,9 g/mol.",
+        "Die Stoffsuche schlägt dafür z. B. Koffein (194,2 g/mol) vor – zur sicheren Identifizierung braucht man aber weitere Daten."
+      ]
+    },
+    {
+      "id": "kr-03",
+      "titel": "Van-'t-Hoff-Faktor von Kochsalz",
+      "text": "Eine NaCl-Lösung mit b = 0,100 mol/kg zeigt eine Gefrierpunktserniedrigung von 0,348 K (K_f = 1,86 K·kg/mol).",
+      "frage": "Wie groß ist der van-'t-Hoff-Faktor i?",
+      "antwort": 1.87,
+      "einheit": "",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "ΔT = i · K_f · b, also i = ΔT / (K_f · b).",
+        "i = 0,348 / (1,86 · 0,100) ≈ 1,87.",
+        "Erwartet wären 2 (Na⁺ + Cl⁻). Der kleinere Wert kommt von Ionenwechselwirkungen (Aktivität < Konzentration)."
+      ]
+    },
+    {
+      "id": "kr-04",
+      "titel": "Kryoskopische Konstante von Wasser",
+      "text": "Wasser: Schmelztemperatur T* = 273,15 K, Schmelzenthalpie Δ_fus H = 6,01 kJ/mol, M = 18,015 g/mol.",
+      "frage": "Wie groß ist K_f nach K_f = R · T*² · M / Δ_fus H?",
+      "antwort": 1.86,
+      "einheit": "K·kg/mol",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Einheiten: M = 0,018015 kg/mol, Δ_fus H = 6010 J/mol.",
+        "K_f = 8,314 · 273,15² · 0,018015 / 6010.",
+        "K_f ≈ 1,86 K·kg/mol – passt zum Tabellenwert."
+      ]
+    },
+    {
+      "id": "kr-05",
+      "typ": "auswahl",
+      "titel": "Wahl des Lösungsmittels",
+      "text": "Für Molmassenbestimmungen verwendet man gern Cyclohexan (K_f = 20,0) statt Benzol (K_f = 5,12).",
+      "frage": "Warum?",
+      "optionen": [
+        "Cyclohexan ist billiger.",
+        "Das größere K_f ergibt bei gleicher Molalität eine größere, genauer messbare Temperaturdifferenz.",
+        "Cyclohexan gefriert gar nicht.",
+        "In Cyclohexan dissoziieren alle Stoffe vollständig."
+      ],
+      "antwort_index": 1,
+      "schritte": [
+        "ΔT = K_f · b: viermal größeres K_f heißt viermal größeres ΔT.",
+        "Der relative Fehler der Temperaturmessung wird dadurch kleiner.",
+        "Zusätzlicher Vorteil: Cyclohexan ist deutlich weniger giftig als Benzol."
+      ]
+    }
+  ]
+}
