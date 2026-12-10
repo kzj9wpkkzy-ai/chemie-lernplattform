@@ -35,9 +35,14 @@ Die Plattform bietet:
 
 - **3D-Molekülbetrachter** – Moleküle drehen und zoomen (Strukturdaten live von PubChem, Darstellung mit 3Dmol.js)
 - **Stoffsuche aus Messwerten** – schlägt aus Kryoskopie-, Dampfdruck-, AAS- oder UV/Vis-Werten passende Stoffe vor (Vergleichsdaten in `aufgaben/stoffdaten.json`)
+- **Messwerte vergleichen** – eigene Messreihe gegen eine Referenz-Messreihe prüfen (Mittelwert, Vertrauensbereich, Welch-t-Test)
 - **Titrationssimulator** – Titrationskurven starker und schwacher Säuren mit Reglern für pKs, Konzentrationen und Volumen
 
 Jedes Modul braucht noch viel mehr Aufgaben – genau dabei kannst du helfen.
+
+## Referenz-Messdaten
+
+Im Ordner [`daten/`](daten/) liegen echte Messreihen als JSON und CSV. Andere Studierende können ihre Werte damit vergleichen – auf der Plattform oder mit ihrer eigenen KI (Beschreibung für KIs: [`llms.txt`](llms.txt)).
 
 ## Mitmachen
 
