@@ -1,0 +1,101 @@
+{
+  "modul": "Praktikum: Atomabsorptionsspektrometrie (AAS)",
+  "einleitung": "Kationenbestimmung in Wasserproben mit der Flammen-AAS: Kalibrierung, Probenauswertung, Störungen und Wasserhärte. Die Zahlenwerte sind selbst gewählte Beispielwerte.",
+  "aufgaben": [
+    {
+      "id": "aas-01",
+      "titel": "Steigung der Kalibriergeraden",
+      "text": "Calcium-Standards mit 0; 0,4; 0,8; 1,2; 1,6 und 2,0 mg/L ergeben die Extinktionen 0,002; 0,081; 0,160; 0,242; 0,318 und 0,401.",
+      "frage": "Wie groß ist die Steigung der Regressionsgeraden in L/mg?",
+      "antwort": 0.1991,
+      "einheit": "L/mg",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Lineare Regression A = m · β + b nach der Methode der kleinsten Quadrate.",
+        "Mittelwerte: β̄ = 1,0 mg/L, Ā ≈ 0,2007.",
+        "m = Σ(βᵢ − β̄)(Aᵢ − Ā) / Σ(βᵢ − β̄)² ≈ 0,5576 / 2,80 ≈ 0,1991 L/mg.",
+        "Achsenabschnitt b = Ā − m · β̄ ≈ 0,0015; Bestimmtheitsmaß R² ≈ 0,9999."
+      ]
+    },
+    {
+      "id": "aas-02",
+      "titel": "Calcium in der Originalprobe",
+      "text": "Mit der Kalibrierung A = 0,1991 L/mg · β + 0,0015 misst man in einer 1 : 50 verdünnten Leitungswasserprobe A = 0,215.",
+      "frage": "Welche Calciumkonzentration hat die unverdünnte Probe in mg/L?",
+      "antwort": 53.6,
+      "einheit": "mg/L",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Konzentration in der Messlösung: β = (A − b) / m = (0,215 − 0,0015) / 0,1991 ≈ 1,072 mg/L.",
+        "Verdünnung 1 : 50 zurückrechnen: 1,072 mg/L · 50 ≈ 53,6 mg/L.",
+        "Der Messwert liegt gut in der Mitte des Kalibrierbereichs – genau dafür wurde verdünnt."
+      ]
+    },
+    {
+      "id": "aas-03",
+      "typ": "auswahl",
+      "titel": "Lanthanzusatz bei der Calciumbestimmung",
+      "text": "Bei der Calciumbestimmung in der Flamme gibt man den Lösungen oft Lanthanchlorid zu.",
+      "frage": "Wozu dient das Lanthan?",
+      "optionen": [
+        "Es erhöht die Flammentemperatur.",
+        "Es bindet Phosphat und verhindert so schwer atomisierbare Calciumphosphate (chemische Interferenz).",
+        "Es dient als Ionisationspuffer für Calcium.",
+        "Es färbt die Flamme zur Wellenlängenkontrolle."
+      ],
+      "antwort_index": 1,
+      "schritte": [
+        "Phosphat bildet mit Calcium in der Flamme thermisch stabile Verbindungen – weniger freie Ca-Atome, zu kleine Extinktion.",
+        "Lanthan bindet Phosphat bevorzugt und setzt Calcium frei.",
+        "Ionisationspuffer (z. B. Caesium) braucht man dagegen vor allem bei leicht ionisierbaren Alkalimetallen wie Natrium und Kalium."
+      ]
+    },
+    {
+      "id": "aas-04",
+      "typ": "auswahl",
+      "titel": "Untergrundkorrektur nach Zeeman",
+      "text": "Moderne AAS-Geräte nutzen ein Magnetfeld zur Untergrundkorrektur.",
+      "frage": "Was ist das Prinzip?",
+      "optionen": [
+        "Das Magnetfeld lenkt störende Ionen aus der Flamme ab.",
+        "Das Magnetfeld spaltet die Absorptionslinie auf; so lassen sich Atomabsorption und unspezifischer Untergrund getrennt messen.",
+        "Das Magnetfeld verstärkt die Lampenintensität.",
+        "Das Magnetfeld kühlt den Detektor."
+      ],
+      "antwort_index": 1,
+      "schritte": [
+        "Im Magnetfeld spalten die Energieniveaus der Atome auf (Zeeman-Effekt).",
+        "Mit und ohne Feld misst das Gerät einmal Atom- plus Untergrundabsorption und einmal nur den Untergrund.",
+        "Die Differenz ergibt die reine Atomabsorption."
+      ]
+    },
+    {
+      "id": "aas-05",
+      "titel": "Vergleich mit dem Etikett",
+      "text": "Für ein Mineralwasser gibt das Etikett 80,0 mg/L Calcium an. Die AAS-Messung ergibt 75,2 mg/L.",
+      "frage": "Wie groß ist die relative Abweichung vom Etikettwert in Prozent?",
+      "antwort": -6.0,
+      "einheit": "%",
+      "toleranz_rel": 0.02,
+      "schritte": [
+        "Relative Abweichung = (gemessen − Etikett) / Etikett.",
+        "(75,2 − 80,0) / 80,0 = −0,060 = −6,0 %.",
+        "Etikettwerte sind oft Jahresmittel aus einer Analyse – Schwankungen von einigen Prozent sind üblich."
+      ]
+    },
+    {
+      "id": "aas-06",
+      "titel": "Wasserhärte aus Calcium und Magnesium",
+      "text": "Eine Wasserprobe enthält 48,1 mg/L Calcium und 9,7 mg/L Magnesium. M(Ca) = 40,078 g/mol, M(Mg) = 24,305 g/mol, 1 °dH = 0,1783 mmol/L Erdalkali-Ionen.",
+      "frage": "Wie viel Grad deutscher Härte (°dH) hat das Wasser?",
+      "antwort": 8.97,
+      "einheit": "°dH",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "c(Ca) = 48,1 / 40,078 ≈ 1,200 mmol/L; c(Mg) = 9,7 / 24,305 ≈ 0,399 mmol/L.",
+        "Summe der Erdalkali-Ionen: ≈ 1,599 mmol/L.",
+        "Härte = 1,599 / 0,1783 ≈ 8,97 °dH – das ist „mittelhartes“ Wasser."
+      ]
+    }
+  ]
+}
