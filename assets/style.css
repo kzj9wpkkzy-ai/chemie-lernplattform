@@ -44,3 +44,8 @@ select { font: inherit; padding: 7px 8px; border: 1px solid var(--line); border-
 .regler input[type=range] { width: 100%; }
 .kurve { width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
 @media (max-width: 560px) { .regler label { grid-template-columns: 1fr; } header { flex-direction: column; gap: 6px; } }
+.treffer { width: 100%; border-collapse: collapse; margin: 10px 0; }
+.treffer th, .treffer td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.treffer td.ok { color: var(--ok); font-weight: 600; }
+.treffer td.mittel { color: #bf8700; font-weight: 600; }
+.treffer td.bad { color: var(--bad); }
