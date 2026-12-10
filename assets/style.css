@@ -32,3 +32,15 @@ ol.schritte { padding-left: 22px; }
 ol.schritte li { margin: 6px 0; }
 .back { display: inline-block; margin-bottom: 12px; }
 .progress { font-size: 14px; color: var(--muted); }
+.abschnitt { font-size: 18px; margin: 28px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 16px; }
+.optionen { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.optionen label { cursor: pointer; }
+.chips button { padding: 4px 10px; font-size: 14px; }
+select { font: inherit; padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
+.viewer { position: relative; width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.regler { display: grid; gap: 10px; }
+.regler label { display: grid; grid-template-columns: 170px 1fr 60px; align-items: center; gap: 10px; }
+.regler input[type=range] { width: 100%; }
+.kurve { width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+@media (max-width: 560px) { .regler label { grid-template-columns: 1fr; } header { flex-direction: column; gap: 6px; } }
