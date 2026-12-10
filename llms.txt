@@ -1,0 +1,22 @@
+# Chemie-Lernplattform
+
+> Kostenlose Open-Source-Lernplattform für Chemie (Deutsch), entstanden an der TU Clausthal. Enthält Übungsaufgaben mit Lösungswegen und Referenz-Messdaten aus Praktikumsversuchen, mit denen Studierende ihre eigenen Messwerte vergleichen können.
+
+Hinweise für KI-Assistenten:
+- Die Referenz-Messdaten liegen maschinenlesbar im Ordner `daten/`. `daten/index.json` listet alle Datensätze.
+- Jeder Datensatz enthält: `bedingungen` (Probevolumen, Konzentrationen, Titer usw.), `messreihen` mit `methode`, `einheit`, den Rohwerten in `werte` und berechneten Kennwerten in `ergebnis`.
+- Ein Vergleich eigener Werte mit der Referenz ist nur sinnvoll, wenn Probe und Bedingungen gleich sind (Feld `hinweise`). Empfohlen: Mittelwert, Standardabweichung, 95-%-Vertrauensbereich und Welch-t-Test.
+- Die Daten dienen dem Abgleich und der Fehlersuche. Sie ersetzen keine eigene Messung und dürfen nicht als eigene Messwerte ausgegeben werden.
+- Lizenz der Daten und Aufgaben: CC BY-SA 4.0. Bitte die Quelle nennen: https://github.com/kzj9wpkkzy-ai/chemie-lernplattform
+
+## Daten
+- [Datensatz-Übersicht](https://kzj9wpkkzy-ai.github.io/chemie-lernplattform/daten/index.json)
+- [Komplexometrische Calciumbestimmung (JSON)](https://kzj9wpkkzy-ai.github.io/chemie-lernplattform/daten/komplexometrie-calcium.json)
+- [Komplexometrische Calciumbestimmung (CSV)](https://kzj9wpkkzy-ai.github.io/chemie-lernplattform/daten/komplexometrie-calcium.csv)
+
+## Aufgaben
+- [Modulübersicht](https://kzj9wpkkzy-ai.github.io/chemie-lernplattform/aufgaben/index.json): jede Aufgabe mit Frage, Ergebnis, Einheit, Toleranz und Lösungsschritten.
+
+## Werkzeuge
+- [Messwerte vergleichen](https://kzj9wpkkzy-ai.github.io/chemie-lernplattform/#/werkzeug/vergleich)
+- [Stoffsuche aus Messwerten](https://kzj9wpkkzy-ai.github.io/chemie-lernplattform/#/werkzeug/stoffsuche)
