@@ -1,0 +1,92 @@
+{
+  "modul": "Physikalische Chemie",
+  "einleitung": "Ideale Gase, Thermochemie, Gleichgewicht und Kinetik. R = 8,314 J/(mol·K).",
+  "aufgaben": [
+    {
+      "id": "pc-01",
+      "titel": "Stoffmenge eines idealen Gases",
+      "text": "Ein Kolben enthält 2,00 L Gas bei 25,0 °C und 1013 hPa.",
+      "frage": "Welche Stoffmenge an Gas ist enthalten?",
+      "antwort": 0.0817,
+      "einheit": "mol",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Ideales Gasgesetz: n = p · V / (R · T).",
+        "In SI-Einheiten: p = 101 300 Pa, V = 0,00200 m³, T = 298,15 K.",
+        "n = 101 300 · 0,00200 / (8,314 · 298,15) mol ≈ 0,0817 mol."
+      ]
+    },
+    {
+      "id": "pc-02",
+      "titel": "Verbrennungsenthalpie nach Hess",
+      "text": "CH₄ + 2 O₂ → CO₂ + 2 H₂O(l). Standardbildungsenthalpien: ΔfH°(CH₄) = −74,8 kJ/mol, ΔfH°(CO₂) = −393,5 kJ/mol, ΔfH°(H₂O, l) = −285,8 kJ/mol.",
+      "frage": "Wie groß ist die Standardreaktionsenthalpie ΔrH°?",
+      "antwort": -890.3,
+      "einheit": "kJ/mol",
+      "toleranz_rel": 0.002,
+      "schritte": [
+        "ΔrH° = Σ ΔfH°(Produkte) − Σ ΔfH°(Edukte). ΔfH°(O₂) = 0, da Element im Standardzustand.",
+        "Produkte: −393,5 + 2 · (−285,8) = −965,1 kJ/mol.",
+        "Edukte: −74,8 kJ/mol.",
+        "ΔrH° = −965,1 − (−74,8) = −890,3 kJ/mol."
+      ]
+    },
+    {
+      "id": "pc-03",
+      "titel": "Freie Reaktionsenthalpie",
+      "text": "Für die Ammoniaksynthese N₂ + 3 H₂ → 2 NH₃ gilt ΔrH° = −92,2 kJ/mol und ΔrS° = −198,7 J/(mol·K).",
+      "frage": "Wie groß ist ΔrG° bei 298,15 K?",
+      "antwort": -32.96,
+      "einheit": "kJ/mol",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "Gibbs-Helmholtz: ΔG = ΔH − T · ΔS.",
+        "Einheiten angleichen: ΔS = −0,1987 kJ/(mol·K).",
+        "T · ΔS = 298,15 · (−0,1987) ≈ −59,24 kJ/mol.",
+        "ΔG° = −92,2 − (−59,24) ≈ −32,96 kJ/mol – die Reaktion läuft bei 25 °C freiwillig ab."
+      ]
+    },
+    {
+      "id": "pc-04",
+      "titel": "Gleichgewichtskonstante aus ΔG°",
+      "text": "Für eine Reaktion gilt ΔrG° = −32,96 kJ/mol bei 298,15 K.",
+      "frage": "Wie groß ist lg K?",
+      "antwort": 5.77,
+      "einheit": "",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "ΔG° = −R · T · ln K, also ln K = −ΔG° / (R · T).",
+        "ln K = 32 960 / (8,314 · 298,15) ≈ 13,30.",
+        "lg K = ln K / ln 10 ≈ 5,77, also K ≈ 5,9 · 10⁵."
+      ]
+    },
+    {
+      "id": "pc-05",
+      "titel": "Halbwertszeit 1. Ordnung",
+      "text": "Ein Zerfall folgt einem Geschwindigkeitsgesetz 1. Ordnung mit k = 2,5 · 10⁻³ s⁻¹.",
+      "frage": "Wie groß ist die Halbwertszeit?",
+      "antwort": 277,
+      "einheit": "s",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "Für 1. Ordnung gilt: t½ = ln 2 / k – unabhängig von der Anfangskonzentration.",
+        "t½ = 0,6931 / (2,5 · 10⁻³ s⁻¹) ≈ 277 s."
+      ]
+    },
+    {
+      "id": "pc-06",
+      "titel": "Temperaturabhängigkeit nach Arrhenius",
+      "text": "Eine Reaktion hat bei 300 K die Geschwindigkeitskonstante k = 1,0 · 10⁻³ s⁻¹ und die Aktivierungsenergie Ea = 50 kJ/mol.",
+      "frage": "Wie groß ist k bei 320 K? (Angabe in 10⁻³ s⁻¹)",
+      "antwort": 3.50,
+      "einheit": "· 10⁻³ s⁻¹",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Arrhenius für zwei Temperaturen: ln(k₂/k₁) = (Ea/R) · (1/T₁ − 1/T₂).",
+        "1/300 − 1/320 = 2,083 · 10⁻⁴ K⁻¹.",
+        "ln(k₂/k₁) = 50 000 / 8,314 · 2,083 · 10⁻⁴ ≈ 1,253, also k₂/k₁ ≈ 3,50.",
+        "k₂ ≈ 3,50 · 10⁻³ s⁻¹ – 20 K mehr verdreifachen die Geschwindigkeit."
+      ]
+    }
+  ]
+}
