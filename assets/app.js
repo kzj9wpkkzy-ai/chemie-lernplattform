@@ -117,7 +117,8 @@ async function modulseite(modulId) {
     <h1>${esc(daten.modul)}</h1>
     <p class="lead">${esc(daten.einleitung || '')}</p>
     <p class="progress" id="progress">${geloest} von ${daten.aufgaben.length} Aufgaben gelöst</p>
-    ${daten.aufgaben.map((a, i) => aufgabeHtml(a, i, f[a.id])).join('')}`;
+    ${daten.aufgaben.map((a, i) => aufgabeHtml(a, i, f[a.id])).join('')}
+    ${(m.quellen || []).length ? `<div class="card quellen"><h3>Zum Weiterlesen – freie Quellen</h3><ul>${m.quellen.map(q => `<li><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.titel)}</a> <span class="muted">(${esc(q.lizenz)})</span></li>`).join('')}</ul><p class="muted">Externe Inhalte werden nur verlinkt. Welche Quellen wir unter welchen Bedingungen übernehmen dürfen, steht in docs/freie-quellen.md.</p></div>` : ''}`;
 
   daten.aufgaben.forEach(a => {
     const el = document.getElementById(a.id);
@@ -407,9 +408,100 @@ async function stoffsuchseite() {
   felderZeigen();
 }
 
+// ---------- Werkzeug: Messwerte vergleichen ----------
+// Vergleicht eigene Messwerte mit einer Referenz-Messreihe aus daten/ (Welch-t-Test, 95 %).
+
+function lnGamma(x) {
+  const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t);
+  let s = 1.000000000190015; for (const k of c) s += k / ++y;
+  return -t + Math.log(2.5066282746310005 * s / x);
+}
+function betaCF(a, b, x) {
+  let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d; let h = d;
+  for (let m = 1; m <= 200; m++) {
+    const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d;
+    const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-12) break;
+  }
+  return h;
+}
+function betaI(a, b, x) {
+  if (x <= 0) return 0; if (x >= 1) return 1;
+  const bt = Math.exp(lnGamma(a + b) - lnGamma(a) - lnGamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+  return x < (a + 1) / (a + b + 2) ? bt * betaCF(a, b, x) / a : 1 - bt * betaCF(b, a, 1 - x) / b;
+}
+// zweiseitiger p-Wert der t-Verteilung
+const pWertT = (t, df) => betaI(df / 2, 0.5, df / (df + t * t));
+// kritischer t-Wert (zweiseitig, alpha)
+function tKrit(df, alpha = 0.05) { let lo = 0, hi = 1000; for (let i = 0; i < 100; i++) { const mid = (lo + hi) / 2; if (pWertT(mid, df) > alpha) lo = mid; else hi = mid; } return (lo + hi) / 2; }
+
+function kennwerte(x) {
+  const n = x.length, mw = x.reduce((a, b) => a + b, 0) / n;
+  const s = n > 1 ? Math.sqrt(x.reduce((a, b) => a + (b - mw) ** 2, 0) / (n - 1)) : NaN;
+  return { n, mw, s, ki: n > 1 ? tKrit(n - 1) * s / Math.sqrt(n) : NaN };
+}
+
+function werteLesen(text) {
+  return text.split(/[\s;]+/).map(t => t.trim()).filter(Boolean).map(t => Number(t.replace(',', '.').replace('−', '-'))).filter(v => isFinite(v));
+}
+
+async function vergleichsseite() {
+  const { datensaetze } = await ladeJson('daten/index.json');
+  const saetze = await Promise.all(datensaetze.map(d => ladeJson('daten/' + d.json)));
+  const zahl = (x, st = 4) => isFinite(x) ? x.toLocaleString('de-DE', { maximumFractionDigits: st }) : '–';
+  const optionen = saetze.flatMap((d, i) => d.messreihen.map((r, k) => `<option value="${i}:${k}">${esc(d.titel)} – ${esc(r.id)} (${esc(r.methode)})</option>`)).join('');
+  app.innerHTML = `
+    <a href="#" class="back">← Übersicht</a>
+    <h1>Messwerte vergleichen</h1>
+    <p class="lead">Füge deine eigenen Messwerte ein und vergleiche sie mit einer Referenz-Messreihe. Ein Welch-t-Test (95 %) prüft, ob sich die Mittelwerte signifikant unterscheiden. Die Rohdaten gibt es auch als <a href="https://github.com/kzj9wpkkzy-ai/chemie-lernplattform/tree/main/daten" target="_blank" rel="noopener">JSON und CSV</a> – so kann sie auch deine eigene KI auswerten.</p>
+    <div class="card regler">
+      <label>Referenz <select id="v-ref">${optionen}</select></label>
+      <label><span>Ausreißer der Referenz (Grubbs) weglassen</span> <input type="checkbox" id="v-ohne" checked></label>
+      <label>Deine Werte <textarea id="v-werte" rows="4" placeholder="z. B. 15,10; 15,05; 14,95 – getrennt durch Leerzeichen, Zeilenumbruch oder Semikolon"></textarea></label>
+      <div class="row"><button id="v-los">Vergleichen</button></div>
+    </div>
+    <div class="card" id="v-ergebnis"><p class="muted">Noch kein Vergleich.</p></div>`;
+
+  document.getElementById('v-los').addEventListener('click', () => {
+    const [i, k] = document.getElementById('v-ref').value.split(':').map(Number);
+    const reihe = saetze[i].messreihen[k];
+    const raus = document.getElementById('v-ohne').checked ? (reihe.ergebnis?.ausreisser_grubbs || []) : [];
+    const rest = [...raus];
+    const refWerte = reihe.werte.filter(v => { const j = rest.indexOf(v); if (j >= 0) { rest.splice(j, 1); return false; } return true; });
+    const eigene = werteLesen(document.getElementById('v-werte').value);
+    const erg = document.getElementById('v-ergebnis');
+    if (eigene.length < 2) { erg.innerHTML = '<p class="feedback bad">Bitte mindestens zwei eigene Messwerte eingeben.</p>'; return; }
+    const a = kennwerte(eigene), b = kennwerte(refWerte);
+    const se2 = a.s ** 2 / a.n + b.s ** 2 / b.n;
+    const t = (a.mw - b.mw) / Math.sqrt(se2);
+    const df = se2 ** 2 / ((a.s ** 2 / a.n) ** 2 / (a.n - 1) + (b.s ** 2 / b.n) ** 2 / (b.n - 1));
+    const p = pWertT(Math.abs(t), df);
+    const abw = (a.mw - b.mw) / b.mw * 100;
+    const passt = p >= 0.05;
+    const e = reihe.einheit;
+    erg.innerHTML = `
+      <table class="treffer">
+        <tr><th></th><th>Deine Werte</th><th>Referenz</th></tr>
+        <tr><td>n</td><td>${a.n}</td><td>${b.n}</td></tr>
+        <tr><td>Mittelwert</td><td>${zahl(a.mw)} ${e}</td><td>${zahl(b.mw)} ${e}</td></tr>
+        <tr><td>Standardabweichung</td><td>${zahl(a.s)} ${e}</td><td>${zahl(b.s)} ${e}</td></tr>
+        <tr><td>95-%-Vertrauensbereich</td><td>± ${zahl(a.ki)} ${e}</td><td>± ${zahl(b.ki)} ${e}</td></tr>
+      </table>
+      <p>Abweichung der Mittelwerte: <strong>${abw >= 0 ? '+' : ''}${zahl(abw, 2)} %</strong> · Welch-t-Test: t = ${zahl(t, 3)}, Freiheitsgrade ≈ ${zahl(df, 1)}, <strong>p = ${zahl(p, 4)}</strong></p>
+      <p class="feedback ${passt ? 'ok' : 'bad'}">${passt
+        ? 'Kein signifikanter Unterschied (p ≥ 0,05): Deine Werte passen zur Referenz.'
+        : 'Signifikanter Unterschied (p < 0,05): Deine Werte weichen systematisch ab. Prüfe Titer, Probevolumen, Endpunkterkennung und ob wirklich dieselbe Probe verwendet wurde.'}</p>
+      <p class="muted">Ein Vergleich ist nur sinnvoll bei gleicher Probe und gleichen Bedingungen: ${esc(saetze[i].hinweise || '')}</p>`;
+  });
+}
+
 // ---------- Navigation ----------
 
-const WERKZEUGE = { molekuele: molekuelseite, titration: titrationsseite, stoffsuche: stoffsuchseite };
+const WERKZEUGE = { molekuele: molekuelseite, titration: titrationsseite, stoffsuche: stoffsuchseite, vergleich: vergleichsseite };
 
 async function route() {
   const id = location.hash.replace(/^#\/?/, '');
