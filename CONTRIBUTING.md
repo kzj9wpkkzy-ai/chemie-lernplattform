@@ -48,6 +48,23 @@ Die ausführliche Klick-für-Klick-Anleitung steht in [docs/erster-beitrag.md](d
 }
 ```
 
+### Auswahlaufgaben (Multiple Choice)
+
+```json
+{
+  "id": "aa-08",
+  "typ": "auswahl",
+  "titel": "Kurzer Titel",
+  "text": "Hintergrund zur Frage.",
+  "frage": "Welche Aussage stimmt?",
+  "optionen": ["Antwort A", "Antwort B", "Antwort C"],
+  "antwort_index": 1,
+  "schritte": ["Erklärung, warum B richtig ist."]
+}
+```
+
+`antwort_index` zählt ab 0 – die erste Option hat also Index 0.
+
 ## Umgang miteinander
 
 Wir sind Studierende, die sich gegenseitig helfen. Freundlich bleiben, konstruktiv kritisieren, niemand muss alles wissen.
