@@ -16,13 +16,21 @@ Die Plattform bietet:
 
 ## Module
 
-| Modul | Stand |
+| Modul | Aufgaben |
 |---|---|
-| Fehlerfortpflanzung & Messunsicherheit | ✅ online |
-| Stöchiometrie & Konzentrationen | 🔜 sucht Mitwirkende |
-| Säuren, Basen & Puffer | 🔜 sucht Mitwirkende |
-| Physikalische Chemie: Thermodynamik | 🔜 sucht Mitwirkende |
-| Analytik: Kalibrierung & Lambert-Beer | 🔜 sucht Mitwirkende |
+| Allgemeine & anorganische Chemie | 7 |
+| Stöchiometrie & Konzentrationen | 5 |
+| Säuren, Basen & Puffer | 5 |
+| Analytik: Photometrie & Kalibrierung | 6 |
+| Physikalische Chemie | 6 |
+| Laborrechnen: Fehlerfortpflanzung | 6 |
+
+**Interaktive Werkzeuge**
+
+- **3D-Molekülbetrachter** – Moleküle drehen und zoomen (Strukturdaten live von PubChem, Darstellung mit 3Dmol.js)
+- **Titrationssimulator** – Titrationskurven starker und schwacher Säuren mit Reglern für pKs, Konzentrationen und Volumen
+
+Jedes Modul braucht noch viel mehr Aufgaben – genau dabei kannst du helfen.
 
 ## Mitmachen
 
