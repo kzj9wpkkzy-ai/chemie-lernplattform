@@ -31,6 +31,12 @@
       "datei": "physikalische-chemie.json"
     },
     {
+      "id": "praktikum-komplexometrie",
+      "titel": "Praktikum: Calciumbestimmung mit EDTA",
+      "beschreibung": "Auswertung mit echten Messdaten: Mittelwert, Standardabweichung, Grubbs-Test, Calciummasse und Methodenvergleich.",
+      "datei": "praktikum-komplexometrie.json"
+    },
+    {
       "id": "fehlerfortpflanzung",
       "titel": "Laborrechnen: Fehlerfortpflanzung & Messunsicherheit",
       "beschreibung": "Unsicherheiten von Summen, Quotienten, Potenzen und Mittelwerten – wie im Praktikum.",
