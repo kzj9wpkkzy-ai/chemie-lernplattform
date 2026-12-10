@@ -1,0 +1,77 @@
+{
+  "modul": "Praktikum: Dampfdruck und Verdampfungsenthalpie",
+  "einleitung": "Clausius-Clapeyron-Gleichung, Verdampfungsenthalpie, Siedepunkt bei vermindertem Druck und Trouton-Regel. Die Zahlenwerte sind selbst gewählte Beispielwerte. R = 8,314 J/(mol·K). Tipp: Mit der „Stoffsuche“ kannst du aus zwei Dampfdruckwerten auf die Flüssigkeit schließen.",
+  "aufgaben": [
+    {
+      "id": "dd-01",
+      "titel": "Verdampfungsenthalpie aus zwei Messpunkten",
+      "text": "Eine Flüssigkeit hat bei 25,0 °C einen Dampfdruck von 3,17 kPa und bei 50,0 °C von 12,35 kPa.",
+      "frage": "Wie groß ist die Verdampfungsenthalpie in kJ/mol?",
+      "antwort": 43.6,
+      "einheit": "kJ/mol",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Clausius-Clapeyron: ln(p₂/p₁) = −Δ_v H / R · (1/T₂ − 1/T₁).",
+        "T₁ = 298,15 K, T₂ = 323,15 K; 1/T₁ − 1/T₂ ≈ 2,595 · 10⁻⁴ K⁻¹.",
+        "ln(12,35/3,17) ≈ 1,360.",
+        "Δ_v H = 8,314 · 1,360 / 2,595 · 10⁻⁴ ≈ 43,6 kJ/mol. (Es handelt sich um Wasser; am Siedepunkt ist Δ_v H etwas kleiner, 40,7 kJ/mol.)"
+      ]
+    },
+    {
+      "id": "dd-02",
+      "titel": "Siedepunkt bei geringerem Luftdruck",
+      "text": "Ethanol siedet bei 101,325 kPa bei 351,4 K; Δ_v H = 38,6 kJ/mol. In einer höher gelegenen Stadt beträgt der Luftdruck 94,0 kPa.",
+      "frage": "Bei welcher Temperatur in °C siedet Ethanol dort?",
+      "antwort": 76.3,
+      "einheit": "°C",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "1/T₂ = 1/T₁ − R/Δ_v H · ln(p₂/p₁).",
+        "ln(94,0/101,325) ≈ −0,0750.",
+        "1/T₂ = 1/351,4 + 8,314/38600 · 0,0750 ≈ 2,8619 · 10⁻³ K⁻¹, also T₂ ≈ 349,4 K.",
+        "T₂ ≈ 76,3 °C – rund 2 K weniger als auf Meereshöhe."
+      ]
+    },
+    {
+      "id": "dd-03",
+      "titel": "Verdampfungsenthalpie aus der Geradensteigung",
+      "text": "Trägt man ln(p) gegen 1/T auf, erhält man eine Gerade mit der Steigung −4890 K.",
+      "frage": "Wie groß ist Δ_v H in kJ/mol?",
+      "antwort": 40.66,
+      "einheit": "kJ/mol",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "Aus ln p = −Δ_v H/(R · T) + C folgt: Steigung = −Δ_v H / R.",
+        "Δ_v H = 4890 K · 8,314 J/(mol·K) ≈ 40 655 J/mol ≈ 40,66 kJ/mol."
+      ]
+    },
+    {
+      "id": "dd-04",
+      "titel": "Abschätzung mit der Trouton-Regel",
+      "text": "Nach der Trouton-Regel beträgt die Verdampfungsentropie vieler Flüssigkeiten am Siedepunkt etwa 88 J/(mol·K). Benzol siedet bei 353,2 K.",
+      "frage": "Welche Verdampfungsenthalpie schätzt du für Benzol in kJ/mol?",
+      "antwort": 31.1,
+      "einheit": "kJ/mol",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Δ_v H = T_b · Δ_v S ≈ 353,2 K · 88 J/(mol·K).",
+        "Δ_v H ≈ 31,1 kJ/mol (Literatur: 30,7 kJ/mol).",
+        "Bei Wasser versagt die Regel (109 J/(mol·K)), weil Wasserstoffbrücken die Flüssigkeit zusätzlich ordnen."
+      ]
+    },
+    {
+      "id": "dd-05",
+      "typ": "auswahl",
+      "titel": "Auftragung der Messwerte",
+      "text": "Du hast Dampfdrücke bei zehn Temperaturen gemessen und willst Δ_v H grafisch bestimmen.",
+      "frage": "Welche Auftragung ergibt eine Gerade?",
+      "optionen": ["p gegen T", "ln p gegen T", "ln p gegen 1/T", "p gegen 1/T"],
+      "antwort_index": 2,
+      "schritte": [
+        "Clausius-Clapeyron in integrierter Form: ln p = −Δ_v H/R · (1/T) + konstant.",
+        "Das ist eine Geradengleichung y = m · x + b mit y = ln p und x = 1/T.",
+        "Aus der Steigung m = −Δ_v H/R erhältst du die Verdampfungsenthalpie."
+      ]
+    }
+  ]
+}
