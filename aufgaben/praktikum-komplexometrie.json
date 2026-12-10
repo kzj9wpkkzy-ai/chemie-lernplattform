@@ -1,0 +1,130 @@
+{
+  "modul": "Praktikum: Calciumbestimmung mit EDTA (echte Messdaten)",
+  "einleitung": "Alle Aufgaben in diesem Modul nutzen echte Messwerte aus einem Analytik-Praktikum: 10 mL Probelösung, titriert mit EDTA (c = 0,02 mol/L, Titrierfaktor t = 0,9719), einmal indirekt mit Erio-T (12 Titrationen) und einmal direkt mit Murexid (11 Titrationen). M(Ca) = 40,078 g/mol. Erio-T [mL]: 15,30; 15,05; 16,00; 15,05; 15,20; 15,40; 15,15; 15,25; 15,10; 15,15; 15,25; 15,15. Murexid [mL]: 15,05; 14,85; 15,05; 14,90; 14,95; 15,00; 15,05; 15,00; 14,95; 14,95; 15,00.",
+  "aufgaben": [
+    {
+      "id": "pk-01",
+      "titel": "Mittelwert der Murexid-Reihe",
+      "text": "Nutze die elf Verbrauchswerte der Murexid-Titration aus der Einleitung.",
+      "frage": "Wie groß ist der mittlere Verbrauch an EDTA-Lösung?",
+      "antwort": 14.977,
+      "einheit": "mL",
+      "toleranz_rel": 0.0005,
+      "schritte": [
+        "Mittelwert: x̄ = (Σ xᵢ) / n.",
+        "Summe der elf Werte: 164,75 mL.",
+        "x̄ = 164,75 mL / 11 ≈ 14,977 mL."
+      ]
+    },
+    {
+      "id": "pk-02",
+      "titel": "Standardabweichung der Murexid-Reihe",
+      "text": "Mittelwert der Murexid-Reihe: 14,977 mL (n = 11).",
+      "frage": "Wie groß ist die Standardabweichung s der Einzelwerte?",
+      "antwort": 0.0647,
+      "einheit": "mL",
+      "toleranz_rel": 0.02,
+      "schritte": [
+        "s = √( Σ (xᵢ − x̄)² / (n − 1) ).",
+        "Die Quadratsumme der Abweichungen beträgt etwa 0,0418 mL².",
+        "s = √(0,0418 / 10) mL ≈ 0,0647 mL.",
+        "Relative Standardabweichung: 0,0647 / 14,977 ≈ 0,43 % – eine sehr präzise Reihe."
+      ]
+    },
+    {
+      "id": "pk-03",
+      "titel": "Grubbs-Test: Ist 16,00 mL ein Ausreißer?",
+      "text": "In der Erio-T-Reihe fällt der Wert 16,00 mL auf. Mittelwert aller 12 Werte: 15,2542 mL, Standardabweichung: 0,2562 mL.",
+      "frage": "Wie groß ist die Prüfgröße PG nach Grubbs für 16,00 mL?",
+      "antwort": 2.91,
+      "einheit": "",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Grubbs-Prüfgröße: PG = |x* − x̄| / s.",
+        "PG = |16,00 − 15,2542| / 0,2562 = 0,7458 / 0,2562.",
+        "PG ≈ 2,91.",
+        "Der kritische Wert für n = 12 (95 %) liegt bei 2,412. Da 2,91 > 2,412, ist 16,00 mL ein Ausreißer und wird gestrichen."
+      ]
+    },
+    {
+      "id": "pk-04",
+      "titel": "Erio-T-Reihe ohne Ausreißer",
+      "text": "Der Wert 16,00 mL wurde nach dem Grubbs-Test gestrichen. Es bleiben 11 Werte.",
+      "frage": "Wie groß ist der neue Mittelwert der Erio-T-Reihe?",
+      "antwort": 15.186,
+      "einheit": "mL",
+      "toleranz_rel": 0.0005,
+      "schritte": [
+        "Summe aller 12 Werte: 183,05 mL. Ohne 16,00 mL: 167,05 mL.",
+        "x̄ = 167,05 mL / 11 ≈ 15,186 mL.",
+        "Die Standardabweichung sinkt dadurch von 0,256 mL auf 0,107 mL."
+      ]
+    },
+    {
+      "id": "pk-05",
+      "titel": "Calciummasse aus der Murexid-Titration",
+      "text": "Mittlerer Verbrauch: 14,9773 mL EDTA (c = 0,02 mol/L, t = 0,9719). EDTA und Ca²⁺ reagieren im Verhältnis 1 : 1.",
+      "frage": "Wie viel Milligramm Calcium sind in 10 mL Probelösung enthalten?",
+      "antwort": 11.668,
+      "einheit": "mg",
+      "toleranz_rel": 0.003,
+      "schritte": [
+        "m(Ca) = V(EDTA) · t · c(EDTA) · M(Ca).",
+        "n(EDTA) = 14,9773 mL · 0,9719 · 0,02 mmol/mL ≈ 0,29113 mmol = n(Ca).",
+        "m(Ca) = 0,29113 mmol · 40,078 mg/mmol ≈ 11,668 mg."
+      ]
+    },
+    {
+      "id": "pk-06",
+      "titel": "Vergleich der beiden Methoden",
+      "text": "Ergebnisse: Erio-T (ohne Ausreißer) m(Ca) = 11,8307 mg, Murexid m(Ca) = 11,6678 mg (jeweils pro 10 mL).",
+      "frage": "Um wie viel Prozent liegt der Erio-T-Wert über dem Murexid-Wert?",
+      "antwort": 1.40,
+      "einheit": "%",
+      "toleranz_rel": 0.02,
+      "schritte": [
+        "Relative Abweichung = (m_Erio − m_Murexid) / m_Murexid.",
+        "(11,8307 − 11,6678) / 11,6678 = 0,1629 / 11,6678.",
+        "≈ 0,0140 = 1,40 %."
+      ]
+    },
+    {
+      "id": "pk-07",
+      "typ": "auswahl",
+      "titel": "Warum liefert Erio-T mehr Calcium?",
+      "text": "Die indirekte Titration mit Erio-T ergibt systematisch einen etwas höheren Calciumwert als die direkte Titration mit Murexid.",
+      "frage": "Welche Erklärung ist am plausibelsten?",
+      "optionen": [
+        "Murexid bildet mit Calcium keinen stabilen Komplex.",
+        "Bei Erio-T (pH ≈ 10) wird vorhandenes Magnesium mittitriert, bei Murexid (pH > 12) fällt es als Mg(OH)₂ aus.",
+        "Die EDTA-Lösung zersetzt sich bei pH 10 schneller.",
+        "Erio-T selbst verbraucht EDTA."
+      ],
+      "antwort_index": 1,
+      "schritte": [
+        "Bei pH ≈ 10 komplexiert EDTA sowohl Ca²⁺ als auch Mg²⁺ – erfasst wird die Summe.",
+        "Bei pH > 12 fällt Magnesium als Mg(OH)₂ aus und wird nicht mittitriert.",
+        "Enthält die Probe Spuren von Magnesium, liegt der Erio-T-Wert deshalb etwas höher."
+      ]
+    },
+    {
+      "id": "pk-08",
+      "typ": "auswahl",
+      "titel": "Welche Methode ist präziser?",
+      "text": "Relative Standardabweichungen: Erio-T (ohne Ausreißer) 0,71 %, Murexid 0,43 %.",
+      "frage": "Welche Aussage passt zu diesen Daten?",
+      "optionen": [
+        "Erio-T ist präziser, weil mehr Titrationen gemacht wurden.",
+        "Beide Methoden sind gleich präzise.",
+        "Murexid ist präziser – der Farbumschlag ist schärfer und leichter zu erkennen.",
+        "Über die Präzision lässt sich ohne Literaturwert nichts sagen."
+      ],
+      "antwort_index": 2,
+      "schritte": [
+        "Präzision = Streuung der Wiederholungsmessungen; kleinere relative Standardabweichung heißt präziser.",
+        "0,43 % < 0,71 %: Die Murexid-Reihe streut weniger.",
+        "Praktischer Grund: Der Umschlag bei Murexid ist schärfer, bei Erio-T schleichend – das Auge muss eine langsam abnehmende Rotfärbung beurteilen."
+      ]
+    }
+  ]
+}
