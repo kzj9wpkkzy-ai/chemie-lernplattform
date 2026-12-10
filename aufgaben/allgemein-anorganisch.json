@@ -1,0 +1,105 @@
+{
+  "modul": "Allgemeine & anorganische Chemie",
+  "einleitung": "Oxidationszahlen, Redoxgleichungen, Elektronenkonfiguration, Molekülgeometrie und Löslichkeit – das Handwerkszeug aus dem ersten Semester.",
+  "aufgaben": [
+    {
+      "id": "aa-01",
+      "titel": "Oxidationszahl im Permanganat",
+      "text": "Kaliumpermanganat KMnO₄ ist ein starkes Oxidationsmittel.",
+      "frage": "Welche Oxidationszahl hat Mangan in KMnO₄?",
+      "antwort": 7,
+      "einheit": "",
+      "toleranz_rel": 0,
+      "schritte": [
+        "Kalium hat in Verbindungen immer +I, Sauerstoff (außer in Peroxiden) −II.",
+        "Die Summe aller Oxidationszahlen in einer neutralen Verbindung ist 0: (+1) + x + 4 · (−2) = 0.",
+        "x = +7, Mangan liegt also als Mn(+VII) vor."
+      ]
+    },
+    {
+      "id": "aa-02",
+      "titel": "Oxidationszahl im Dichromat",
+      "text": "Kaliumdichromat K₂Cr₂O₇ wird in der Analytik als Oxidationsmittel eingesetzt.",
+      "frage": "Welche Oxidationszahl hat Chrom in K₂Cr₂O₇?",
+      "antwort": 6,
+      "einheit": "",
+      "toleranz_rel": 0,
+      "schritte": [
+        "Ansatz: 2 · (+1) + 2x + 7 · (−2) = 0.",
+        "2 + 2x − 14 = 0, also 2x = 12.",
+        "x = +6, Chrom liegt als Cr(+VI) vor."
+      ]
+    },
+    {
+      "id": "aa-03",
+      "titel": "Redoxgleichung ausgleichen",
+      "text": "In saurer Lösung oxidiert Permanganat Eisen(II) zu Eisen(III), dabei entsteht Mn²⁺.",
+      "frage": "Wie viele Fe²⁺-Ionen reagieren mit einem MnO₄⁻-Ion?",
+      "antwort": 5,
+      "einheit": "",
+      "toleranz_rel": 0,
+      "schritte": [
+        "Reduktion: Mn geht von +VII auf +II, nimmt also 5 Elektronen auf.",
+        "Oxidation: Fe geht von +II auf +III, gibt also 1 Elektron ab.",
+        "Elektronenausgleich: 5 Fe²⁺ pro MnO₄⁻.",
+        "Gesamtgleichung: MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O."
+      ]
+    },
+    {
+      "id": "aa-04",
+      "typ": "auswahl",
+      "titel": "Elektronenkonfiguration eines Ions",
+      "text": "Eisen hat die Konfiguration [Ar] 3d⁶ 4s².",
+      "frage": "Welche Elektronenkonfiguration hat Fe²⁺?",
+      "optionen": ["[Ar] 3d⁴ 4s²", "[Ar] 3d⁶", "[Ar] 3d⁵ 4s¹", "[Ar] 3d⁶ 4s²"],
+      "antwort_index": 1,
+      "schritte": [
+        "Bei Übergangsmetallen werden beim Ionisieren zuerst die 4s-Elektronen abgegeben.",
+        "Fe → Fe²⁺: beide 4s-Elektronen gehen weg.",
+        "Ergebnis: [Ar] 3d⁶."
+      ]
+    },
+    {
+      "id": "aa-05",
+      "typ": "auswahl",
+      "titel": "Molekülgeometrie nach VSEPR",
+      "text": "Schwefelhexafluorid SF₆ hat sechs bindende Elektronenpaare am Schwefel und kein freies Elektronenpaar.",
+      "frage": "Welche Geometrie hat SF₆?",
+      "optionen": ["trigonal-bipyramidal", "tetraedrisch", "oktaedrisch", "quadratisch-planar"],
+      "antwort_index": 2,
+      "schritte": [
+        "Nach VSEPR ordnen sich 6 Elektronenpaare so an, dass sie möglichst weit voneinander entfernt sind.",
+        "Das ergibt Bindungswinkel von 90° – die Liganden sitzen an den Ecken eines Oktaeders.",
+        "SF₆ ist oktaedrisch."
+      ]
+    },
+    {
+      "id": "aa-06",
+      "typ": "auswahl",
+      "titel": "Amphoteres Hydroxid",
+      "text": "Ein amphoterer Stoff reagiert sowohl mit Säuren als auch mit Basen.",
+      "frage": "Welches dieser Hydroxide ist amphoter?",
+      "optionen": ["NaOH", "Mg(OH)₂", "Al(OH)₃", "Ca(OH)₂"],
+      "antwort_index": 2,
+      "schritte": [
+        "Al(OH)₃ löst sich in Säure: Al(OH)₃ + 3 H⁺ → Al³⁺ + 3 H₂O.",
+        "Und in starker Base: Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻.",
+        "Die anderen Hydroxide reagieren nur basisch."
+      ]
+    },
+    {
+      "id": "aa-07",
+      "titel": "Löslichkeit aus dem Löslichkeitsprodukt",
+      "text": "Für Silberchlorid gilt K_L = 1,8 · 10⁻¹⁰ mol²/L² (25 °C).",
+      "frage": "Wie groß ist die Löslichkeit von AgCl in reinem Wasser in µmol/L?",
+      "antwort": 13.4,
+      "einheit": "µmol/L",
+      "toleranz_rel": 0.02,
+      "schritte": [
+        "AgCl ⇌ Ag⁺ + Cl⁻, also c(Ag⁺) = c(Cl⁻) = L.",
+        "K_L = L², also L = √K_L.",
+        "L = √(1,8 · 10⁻¹⁰) mol/L ≈ 1,34 · 10⁻⁵ mol/L = 13,4 µmol/L."
+      ]
+    }
+  ]
+}
