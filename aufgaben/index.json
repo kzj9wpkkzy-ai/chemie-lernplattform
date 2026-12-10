@@ -1,10 +1,52 @@
 {
   "module": [
     {
+      "id": "allgemein-anorganisch",
+      "titel": "Allgemeine & anorganische Chemie",
+      "beschreibung": "Oxidationszahlen, Redoxgleichungen, Elektronenkonfiguration, VSEPR und Löslichkeit.",
+      "datei": "allgemein-anorganisch.json"
+    },
+    {
+      "id": "stoechiometrie",
+      "titel": "Stöchiometrie & Konzentrationen",
+      "beschreibung": "Massenanteile, Ausbeuten, limitierende Reaktanten und Titrationen.",
+      "datei": "stoechiometrie.json"
+    },
+    {
+      "id": "saeuren-basen",
+      "titel": "Säuren, Basen & Puffer",
+      "beschreibung": "pH-Werte schwacher Säuren und Basen, Puffer und Äquivalenzpunkte.",
+      "datei": "saeuren-basen.json"
+    },
+    {
+      "id": "analytik",
+      "titel": "Analytik: Photometrie & Kalibrierung",
+      "beschreibung": "Lambert-Beer, Kalibriergeraden, Wiederfindung und Nachweisgrenze.",
+      "datei": "analytik.json"
+    },
+    {
+      "id": "physikalische-chemie",
+      "titel": "Physikalische Chemie",
+      "beschreibung": "Ideale Gase, Hess'scher Satz, Gibbs-Energie, Gleichgewicht und Kinetik.",
+      "datei": "physikalische-chemie.json"
+    },
+    {
       "id": "fehlerfortpflanzung",
-      "titel": "Fehlerfortpflanzung & Messunsicherheit",
+      "titel": "Laborrechnen: Fehlerfortpflanzung & Messunsicherheit",
       "beschreibung": "Unsicherheiten von Summen, Quotienten, Potenzen und Mittelwerten – wie im Praktikum.",
       "datei": "fehlerfortpflanzung.json"
+    }
+  ],
+  "werkzeuge": [
+    {
+      "id": "molekuele",
+      "titel": "3D-Molekülbetrachter",
+      "beschreibung": "Moleküle drehen, zoomen und in verschiedenen Darstellungen ansehen."
+    },
+    {
+      "id": "titration",
+      "titel": "Titrationssimulator",
+      "beschreibung": "Titrationskurven starker und schwacher Säuren live berechnen und Parameter verändern."
     }
   ]
 }
