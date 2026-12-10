@@ -168,7 +168,7 @@ async function modulseite(modulId) {
 const MOLEKUELE = [
   ['Wasser', 'water'], ['Ammoniak', 'ammonia'], ['Methan', 'methane'], ['Ethanol', 'ethanol'],
   ['Essigsäure', 'acetic acid'], ['Benzol', 'benzene'], ['Glucose', 'glucose'],
-  ['Koffein', 'caffeine'], ['Aspirin', 'aspirin'], ['Schwefelhexafluorid', 'sulfur hexafluoride']
+  ['Koffein', 'caffeine'], ['Aspirin', 'aspirin'], ['Aceton', 'acetone'], ['Harnstoff', 'urea']
 ];
 
 async function molekuelseite() {
@@ -176,7 +176,7 @@ async function molekuelseite() {
     <a href="#" class="back">← Übersicht</a>
     <h1>3D-Molekülbetrachter</h1>
     <p class="lead">Mit der Maus drehen, mit dem Mausrad zoomen. Strukturdaten: PubChem.</p>
-    <div class="row chips">${MOLEKUELE.map(([de, en]) => `<button class="ghost" data-mol="${esc(en)}">${esc(de)}</button>`).join('')}</div>
+    <div class="row chips">${MOLEKUELE.map(([de, en]) => `<button class="ghost" data-mol="${esc(en)}" data-name="${esc(de)}">${esc(de)}</button>`).join('')}</div>
     <div class="row">
       <input type="text" id="molsuche" placeholder="englischer Name, z. B. toluene" style="width:260px">
       <button id="molladen">Anzeigen</button>
@@ -203,8 +203,8 @@ async function molekuelseite() {
   };
   const stilSetzen = () => { viewer.setStyle({}, stile[document.getElementById('molstil').value]); viewer.render(); };
 
-  async function zeige(name) {
-    info.textContent = `Lade „${name}“ …`;
+  async function zeige(name, anzeige = name) {
+    info.textContent = `Lade „${anzeige}“ …`;
     const basis = 'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/' + encodeURIComponent(name);
     try {
       const r = await fetch(basis + '/SDF?record_type=3d');
@@ -214,18 +214,18 @@ async function molekuelseite() {
       try {
         const p = await (await fetch(basis + '/property/MolecularFormula,MolecularWeight/JSON')).json();
         const d = p.PropertyTable.Properties[0];
-        info.textContent = `${name}: Summenformel ${d.MolecularFormula}, molare Masse ${Number(d.MolecularWeight).toFixed(2).replace('.', ',')} g/mol`;
-      } catch { info.textContent = name; }
+        info.textContent = `${anzeige}: Summenformel ${d.MolecularFormula}, molare Masse ${Number(d.MolecularWeight).toFixed(2).replace('.', ',')} g/mol`;
+      } catch { info.textContent = anzeige; }
     } catch {
       info.textContent = `Keine 3D-Struktur für „${name}“ gefunden. Tipp: englischen Namen verwenden.`;
     }
   }
 
-  app.querySelectorAll('[data-mol]').forEach(b => b.addEventListener('click', () => zeige(b.dataset.mol)));
+  app.querySelectorAll('[data-mol]').forEach(b => b.addEventListener('click', () => zeige(b.dataset.mol, b.dataset.name)));
   document.getElementById('molladen').addEventListener('click', () => { const n = document.getElementById('molsuche').value.trim(); if (n) zeige(n); });
   document.getElementById('molsuche').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('molladen').click(); });
   document.getElementById('molstil').addEventListener('change', stilSetzen);
-  zeige('caffeine');
+  zeige('caffeine', 'Koffein');
 }
 
 // ---------- Werkzeug: Titrationssimulator ----------
