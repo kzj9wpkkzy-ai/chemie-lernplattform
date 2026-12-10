@@ -29,6 +29,7 @@ Die ausführliche Klick-für-Klick-Anleitung steht in [docs/erster-beitrag.md](d
 - **Lösungsweg in kleinen Schritten.** Jeder Schritt sollte eine Sache erklären.
 - **Toleranz sinnvoll wählen.** Meist reichen 2–3 % relative Abweichung (`"toleranz_rel": 0.03`).
 - Nutze die [Vorlage](aufgaben/VORLAGE.json).
+- **Freie Quellen:** Was du aus Wikipedia, OpenStax & Co. übernehmen darf, steht in [docs/freie-quellen.md](docs/freie-quellen.md).
 
 ## Aufbau einer Aufgabe
 
