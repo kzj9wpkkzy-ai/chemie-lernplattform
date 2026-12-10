@@ -1,0 +1,86 @@
+{
+  "modul": "Analytik: Photometrie & Kalibrierung",
+  "einleitung": "Lambert-Beer, Kalibriergeraden, Verdünnungen, Wiederfindung und Nachweisgrenze – typische Rechnungen aus der quantitativen Analytik.",
+  "aufgaben": [
+    {
+      "id": "an-01",
+      "titel": "Konzentration nach Lambert-Beer",
+      "text": "Eine Probe hat bei 1,00 cm Schichtdicke die Extinktion A = 0,620. Der molare Extinktionskoeffizient beträgt ε = 15 000 L/(mol·cm).",
+      "frage": "Wie groß ist die Konzentration in µmol/L?",
+      "antwort": 41.3,
+      "einheit": "µmol/L",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Lambert-Beer: A = ε · c · d, also c = A / (ε · d).",
+        "c = 0,620 / (15 000 L/(mol·cm) · 1,00 cm) ≈ 4,13 · 10⁻⁵ mol/L.",
+        "c ≈ 41,3 µmol/L."
+      ]
+    },
+    {
+      "id": "an-02",
+      "titel": "Von der Transmission zur Extinktion",
+      "text": "Ein Photometer zeigt eine Transmission von T = 35,0 % an.",
+      "frage": "Wie groß ist die Extinktion A?",
+      "antwort": 0.456,
+      "einheit": "",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "A = −lg T, wobei T als Dezimalzahl eingesetzt wird.",
+        "A = −lg 0,350 ≈ 0,456."
+      ]
+    },
+    {
+      "id": "an-03",
+      "titel": "Probe über die Kalibriergerade auswerten",
+      "text": "Die Kalibrierung ergab A = 0,0452 L/mg · β + 0,0031. Eine Probe hat die Extinktion A = 0,512.",
+      "frage": "Welche Massenkonzentration β hat die Probe in mg/L?",
+      "antwort": 11.26,
+      "einheit": "mg/L",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Geradengleichung nach β umstellen: β = (A − b) / m.",
+        "β = (0,512 − 0,0031) / 0,0452 L/mg.",
+        "β ≈ 11,26 mg/L."
+      ]
+    },
+    {
+      "id": "an-04",
+      "titel": "Verdünnung zurückrechnen",
+      "text": "Eine Wasserprobe wurde vor der Messung 1 : 25 verdünnt. In der verdünnten Lösung misst man 2,40 mg/L.",
+      "frage": "Welche Konzentration hat die ursprüngliche Probe?",
+      "antwort": 60.0,
+      "einheit": "mg/L",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "1 : 25 heißt: Die Originalprobe ist 25-mal so konzentriert.",
+        "β = 2,40 mg/L · 25 = 60,0 mg/L."
+      ]
+    },
+    {
+      "id": "an-05",
+      "titel": "Wiederfindungsrate",
+      "text": "In einer Probe werden 3,20 mg/L gefunden. Nach Zugabe (Aufstockung) von 5,00 mg/L Analyt misst man 8,05 mg/L.",
+      "frage": "Wie groß ist die Wiederfindungsrate in Prozent?",
+      "antwort": 97.0,
+      "einheit": "%",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "Wiedergefunden = gemessen nach Aufstockung − gemessen vorher = 8,05 − 3,20 = 4,85 mg/L.",
+        "Wiederfindung = 4,85 / 5,00 = 0,970 = 97,0 %."
+      ]
+    },
+    {
+      "id": "an-06",
+      "titel": "Nachweisgrenze abschätzen",
+      "text": "Zehn Blindwertmessungen haben eine Standardabweichung von s = 0,0012 (Extinktion). Die Steigung der Kalibriergeraden ist 0,0452 L/mg.",
+      "frage": "Wie groß ist die Nachweisgrenze nach dem 3s-Kriterium in mg/L?",
+      "antwort": 0.0796,
+      "einheit": "mg/L",
+      "toleranz_rel": 0.02,
+      "schritte": [
+        "Nach dem 3s-Kriterium gilt: x_NG = 3 · s_Blind / Steigung.",
+        "x_NG = 3 · 0,0012 / 0,0452 L/mg ≈ 0,080 mg/L."
+      ]
+    }
+  ]
+}
