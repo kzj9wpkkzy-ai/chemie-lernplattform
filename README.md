@@ -24,11 +24,17 @@ Die Plattform bietet:
 | Analytik: Photometrie & Kalibrierung | 6 |
 | Physikalische Chemie | 6 |
 | Praktikum: Calciumbestimmung mit EDTA (echte Messdaten) | 8 |
+| Praktikum: AAS | 6 |
+| Praktikum: UV/Vis (Vanadium) | 6 |
+| Praktikum: Entmischung | 5 |
+| Praktikum: Kryoskopie | 5 |
+| Praktikum: Dampfdruck | 5 |
 | Laborrechnen: Fehlerfortpflanzung | 6 |
 
 **Interaktive Werkzeuge**
 
 - **3D-Molekülbetrachter** – Moleküle drehen und zoomen (Strukturdaten live von PubChem, Darstellung mit 3Dmol.js)
+- **Stoffsuche aus Messwerten** – schlägt aus Kryoskopie-, Dampfdruck-, AAS- oder UV/Vis-Werten passende Stoffe vor (Vergleichsdaten in `aufgaben/stoffdaten.json`)
 - **Titrationssimulator** – Titrationskurven starker und schwacher Säuren mit Reglern für pKs, Konzentrationen und Volumen
 
 Jedes Modul braucht noch viel mehr Aufgaben – genau dabei kannst du helfen.
