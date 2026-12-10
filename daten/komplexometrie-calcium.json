@@ -1,0 +1,73 @@
+{
+  "id": "komplexometrie-calcium",
+  "titel": "Komplexometrische Calciumbestimmung mit EDTA",
+  "beschreibung": "Calcium in einer Probelösung, titriert mit EDTA; einmal indirekt mit Erio-T, einmal direkt mit Murexid.",
+  "herkunft": "Eigene Messungen aus einem Analytik-Praktikum an der TU Clausthal, 2026 (Team aus zwei Studierenden).",
+  "lizenz": "CC BY-SA 4.0",
+  "bedingungen": {
+    "probevolumen_mL": 10,
+    "c_EDTA_mol_L": 0.02,
+    "titer_EDTA": 0.9719,
+    "M_Ca_g_mol": 40.078
+  },
+  "messreihen": [
+    {
+      "id": "erio-t",
+      "methode": "indirekte Titration (Substitution), Indikator Erio-T, Mg-EDTA, Ammoniakpuffer pH ≈ 10",
+      "groesse": "V(EDTA)",
+      "einheit": "mL",
+      "werte": [
+        15.3,
+        15.05,
+        16.0,
+        15.05,
+        15.2,
+        15.4,
+        15.15,
+        15.25,
+        15.1,
+        15.15,
+        15.25,
+        15.15
+      ],
+      "ergebnis": {
+        "n": 12,
+        "mittelwert": 15.2542,
+        "standardabweichung": 0.2562,
+        "ausreisser_grubbs": [
+          16.0
+        ],
+        "mittelwert_ohne_ausreisser": 15.1864,
+        "standardabweichung_ohne_ausreisser": 0.1074,
+        "m_Ca_mg_pro_10mL": 11.8307
+      }
+    },
+    {
+      "id": "murexid",
+      "methode": "direkte Titration, Indikator Murexid, Natronlauge pH > 12",
+      "groesse": "V(EDTA)",
+      "einheit": "mL",
+      "werte": [
+        15.05,
+        14.85,
+        15.05,
+        14.9,
+        14.95,
+        15.0,
+        15.05,
+        15.0,
+        14.95,
+        14.95,
+        15.0
+      ],
+      "ergebnis": {
+        "n": 11,
+        "mittelwert": 14.9773,
+        "standardabweichung": 0.0647,
+        "ausreisser_grubbs": [],
+        "m_Ca_mg_pro_10mL": 11.6678
+      }
+    }
+  ],
+  "hinweise": "Werte gelten nur für dieselbe Probelösung und dieselben Bedingungen. Bei anderer Probe oder anderem Titer ist ein Vergleich nur über den Rechenweg sinnvoll, nicht über die Zahlen."
+}
