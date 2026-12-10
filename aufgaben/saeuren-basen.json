@@ -1,0 +1,78 @@
+{
+  "modul": "Säuren, Basen & Puffer",
+  "einleitung": "pH-Werte schwacher Säuren und Basen, Puffer und Titrationen (25 °C, pKw = 14). Tipp: Den passenden Titrationsverlauf kannst du im Titrationssimulator ausprobieren.",
+  "aufgaben": [
+    {
+      "id": "sb-01",
+      "titel": "pH einer schwachen Säure",
+      "text": "Essigsäure hat c = 0,100 mol/L und pKs = 4,76.",
+      "frage": "Welchen pH-Wert hat die Lösung?",
+      "antwort": 2.88,
+      "einheit": "",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Für schwache Säuren (geringe Protolyse) gilt näherungsweise: c(H₃O⁺) = √(Ks · c₀).",
+        "Ks = 10⁻⁴·⁷⁶ ≈ 1,74 · 10⁻⁵ mol/L.",
+        "c(H₃O⁺) = √(1,74 · 10⁻⁵ · 0,100) ≈ 1,32 · 10⁻³ mol/L.",
+        "pH = ½ (pKs − lg c₀) = ½ (4,76 + 1) = 2,88."
+      ]
+    },
+    {
+      "id": "sb-02",
+      "titel": "pH einer starken Base",
+      "text": "Natronlauge hat c = 0,0050 mol/L.",
+      "frage": "Welchen pH-Wert hat die Lösung?",
+      "antwort": 11.70,
+      "einheit": "",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "NaOH dissoziiert vollständig: c(OH⁻) = 0,0050 mol/L.",
+        "pOH = −lg 0,0050 ≈ 2,30.",
+        "pH = 14 − 2,30 = 11,70."
+      ]
+    },
+    {
+      "id": "sb-03",
+      "titel": "Puffer nach Säurezugabe",
+      "text": "1 L Acetatpuffer enthält je 0,100 mol Essigsäure und Natriumacetat (pKs = 4,76). Man gibt 0,010 mol HCl hinzu (Volumenänderung vernachlässigbar).",
+      "frage": "Welchen pH-Wert hat der Puffer danach?",
+      "antwort": 4.67,
+      "einheit": "",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "Die zugegebene Säure wird vom Acetat abgefangen: Ac⁻ + H₃O⁺ → HAc + H₂O.",
+        "Danach: n(HAc) = 0,110 mol, n(Ac⁻) = 0,090 mol.",
+        "Henderson-Hasselbalch: pH = pKs + lg(n(Ac⁻)/n(HAc)) = 4,76 + lg(0,090/0,110).",
+        "pH = 4,76 − 0,087 ≈ 4,67. Ohne Puffer wäre der pH auf 2 gefallen!"
+      ]
+    },
+    {
+      "id": "sb-04",
+      "titel": "pH einer Ammoniumsalzlösung",
+      "text": "Ammoniumchlorid-Lösung hat c = 0,10 mol/L. Für NH₄⁺ gilt pKs = 9,25.",
+      "frage": "Welchen pH-Wert hat die Lösung?",
+      "antwort": 5.13,
+      "einheit": "",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "NH₄⁺ ist eine schwache Säure, Cl⁻ reagiert neutral.",
+        "pH = ½ (pKs − lg c₀) = ½ (9,25 + 1,00).",
+        "pH ≈ 5,13."
+      ]
+    },
+    {
+      "id": "sb-05",
+      "titel": "Äquivalenzvolumen",
+      "text": "25,00 mL Essigsäure (c = 0,0800 mol/L) werden mit Natronlauge (c = 0,1000 mol/L) titriert.",
+      "frage": "Bei welchem Volumen NaOH liegt der Äquivalenzpunkt?",
+      "antwort": 20.00,
+      "einheit": "mL",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "n(HAc) = 0,0800 mol/L · 25,00 mL = 2,000 mmol.",
+        "Am Äquivalenzpunkt gilt n(NaOH) = n(HAc) = 2,000 mmol.",
+        "V(NaOH) = 2,000 mmol / 0,1000 mol/L = 20,00 mL."
+      ]
+    }
+  ]
+}
