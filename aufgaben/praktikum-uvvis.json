@@ -1,0 +1,92 @@
+{
+  "modul": "Praktikum: UV/Vis-Spektroskopie von Vanadium-Spezies",
+  "einleitung": "Vanadium(IV)- und Vanadium(V)-Spezies in Schwefelsäure: Farben, Referenzkorrektur, Lambert-Beer und Mischspektren. Die Zahlenwerte sind selbst gewählte Beispielwerte. Tipp: Mit dem Werkzeug „Stoffsuche“ kannst du eine Bande einer Spezies zuordnen.",
+  "aufgaben": [
+    {
+      "id": "uv-01",
+      "titel": "Oxidationszahl im Dioxovanadium-Ion",
+      "text": "In stark saurer Lösung liegt Vanadium(V) als Dioxovanadium-Ion VO₂⁺ vor.",
+      "frage": "Welche Oxidationszahl hat Vanadium in VO₂⁺?",
+      "antwort": 5,
+      "einheit": "",
+      "toleranz_rel": 0,
+      "schritte": [
+        "Ladungsbilanz: x + 2 · (−2) = +1.",
+        "x = +5."
+      ]
+    },
+    {
+      "id": "uv-02",
+      "typ": "auswahl",
+      "titel": "Welche Spezies ist blau?",
+      "text": "Vanadium zeigt in seinen Oxidationsstufen unterschiedliche Farben.",
+      "frage": "Welche Spezies ergibt die typisch blaue Lösung?",
+      "optionen": ["VO₂⁺ (V(+V))", "VO²⁺ (V(+IV))", "V³⁺ (V(+III))", "V²⁺ (V(+II))"],
+      "antwort_index": 1,
+      "schritte": [
+        "VO₂⁺ (V(+V)) ist gelb, VO²⁺ (Vanadyl, V(+IV)) ist blau, V³⁺ grün, V²⁺ violett.",
+        "Die blaue Farbe des Vanadyl-Ions kommt von einer breiten Absorptionsbande im Roten um 760 nm."
+      ]
+    },
+    {
+      "id": "uv-03",
+      "titel": "Referenzkorrektur",
+      "text": "Bei 760 nm zeigt eine Probe die Rohextinktion 0,734. Die reine Schwefelsäure (Referenz) gleicher Konzentration hat bei derselben Wellenlänge 0,052.",
+      "frage": "Wie groß ist die korrigierte Extinktion der Probe?",
+      "antwort": 0.682,
+      "einheit": "",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "Die Referenz erfasst Absorption und Streuung von Küvette und Lösungsmittel.",
+        "A_korr = A_Probe − A_Referenz = 0,734 − 0,052 = 0,682.",
+        "Im Auswerteprogramm geschieht das für jede Wellenlänge des Spektrums."
+      ]
+    },
+    {
+      "id": "uv-04",
+      "titel": "Konzentration aus der Vanadyl-Bande",
+      "text": "Für VO²⁺ wird bei 760 nm ein molarer Extinktionskoeffizient von ε = 17,0 L/(mol·cm) angenommen. Gemessen wird A = 0,425 in einer 1,00-cm-Küvette.",
+      "frage": "Wie groß ist c(VO²⁺) in mol/L?",
+      "antwort": 0.025,
+      "einheit": "mol/L",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "c = A / (ε · d) = 0,425 / (17,0 L/(mol·cm) · 1,00 cm).",
+        "c = 0,025 mol/L.",
+        "Kleine ε-Werte sind typisch für d-d-Übergänge – deshalb braucht man vergleichsweise hohe Konzentrationen."
+      ]
+    },
+    {
+      "id": "uv-05",
+      "titel": "Mischspektrum aus zwei Spezies",
+      "text": "Bei einer Wellenlänge haben eine reine V(V)-Lösung A = 0,30 und eine reine V(IV)-Lösung A = 0,50 (gleiche Gesamtkonzentration an Vanadium). Beide werden 1 : 1 gemischt; sie reagieren nicht miteinander.",
+      "frage": "Welche Extinktion erwartest du für die Mischung?",
+      "antwort": 0.40,
+      "einheit": "",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Extinktionen verschiedener Spezies addieren sich: A = Σ εᵢ · cᵢ · d.",
+        "Durch das Mischen halbiert sich jede Konzentration: A = ½ · 0,30 + ½ · 0,50.",
+        "A = 0,40. Weicht die Messung deutlich ab, reagieren die Spezies miteinander (z. B. Bildung eines gemischtvalenten Komplexes)."
+      ]
+    },
+    {
+      "id": "uv-06",
+      "typ": "auswahl",
+      "titel": "Isosbestischer Punkt",
+      "text": "In einer Serie von Spektren schneiden sich alle Kurven in einem Punkt.",
+      "frage": "Was zeigt ein solcher isosbestischer Punkt an?",
+      "optionen": [
+        "Bei dieser Wellenlänge misst das Gerät fehlerhaft.",
+        "Zwei Spezies wandeln sich ineinander um und haben dort denselben Extinktionskoeffizienten.",
+        "Die Lösung ist bei dieser Wellenlänge vollständig durchsichtig.",
+        "Die Konzentration ist in allen Proben null."
+      ],
+      "antwort_index": 1,
+      "schritte": [
+        "Wenn nur zwei Spezies im Gleichgewicht stehen und ε an einer Wellenlänge gleich ist, bleibt A dort konstant, egal wie das Verhältnis ist.",
+        "Ein sauberer isosbestischer Punkt spricht also für einen einfachen Übergang A ⇌ B ohne Zwischenstufen."
+      ]
+    }
+  ]
+}
