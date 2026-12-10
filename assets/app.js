@@ -309,9 +309,107 @@ function titrationsseite() {
   zeichnen();
 }
 
+// ---------- Werkzeug: Stoffsuche aus Messwerten ----------
+// Rechnet aus Messwerten eine Kenngröße aus und vergleicht sie mit Literaturwerten in aufgaben/stoffdaten.json.
+// Ergebnis ist ein Hinweis auf passende Stoffe, kein Beweis.
+
+const STOFF_METHODEN = {
+  kryoskopie: {
+    titel: 'Kryoskopie → molare Masse',
+    felder: [['ms', 'Masse gelöster Stoff in g', '2,50'], ['mlm', 'Masse Lösungsmittel in g', '50,0'], ['dT', 'Gefrierpunktserniedrigung ΔT in K', '5,21']],
+    mitLoesungsmittel: true
+  },
+  dampfdruck: {
+    titel: 'Dampfdruck → Siedepunkt und Verdampfungsenthalpie',
+    felder: [['t1', 'Temperatur 1 in °C', '25'], ['p1', 'Dampfdruck 1 in kPa', '3,17'], ['t2', 'Temperatur 2 in °C', '50'], ['p2', 'Dampfdruck 2 in kPa', '12,35']]
+  },
+  aas: { titel: 'AAS → Element aus der Messwellenlänge', felder: [['nm', 'Wellenlänge in nm', '422,7']] },
+  uvvis: { titel: 'UV/Vis → farbige Spezies aus λmax', felder: [['nm', 'Absorptionsmaximum λmax in nm', '760']] }
+};
+
+function treffer(liste, wert, schluessel, anzahl = 3) {
+  return liste.map(s => ({ ...s, abw: (wert - s[schluessel]) / s[schluessel] * 100 }))
+    .sort((a, b) => Math.abs(a.abw) - Math.abs(b.abw)).slice(0, anzahl);
+}
+
+async function stoffsuchseite() {
+  const daten = await ladeJson('aufgaben/stoffdaten.json');
+  const zahl = (x, st = 2) => x.toLocaleString('de-DE', { maximumFractionDigits: st });
+  app.innerHTML = `
+    <a href="#" class="back">← Übersicht</a>
+    <h1>Stoffsuche aus Messwerten</h1>
+    <p class="lead">Gib deine Messwerte ein: Das Werkzeug rechnet die Kenngröße aus und schlägt passende Stoffe aus einer Vergleichstabelle vor. Das ist ein Hinweis, kein Beweis – prüfe das Ergebnis immer mit weiteren Daten.</p>
+    <div class="card regler">
+      <label>Messmethode <select id="s-methode">${Object.entries(STOFF_METHODEN).map(([k, m]) => `<option value="${k}">${esc(m.titel)}</option>`).join('')}</select></label>
+      <div id="s-felder" class="regler"></div>
+      <div class="row"><button id="s-los">Auswerten</button></div>
+    </div>
+    <div class="card" id="s-ergebnis"><p class="muted">Noch keine Auswertung.</p></div>`;
+
+  const methode = document.getElementById('s-methode');
+  const felderEl = document.getElementById('s-felder');
+  const erg = document.getElementById('s-ergebnis');
+
+  function felderZeigen() {
+    const m = STOFF_METHODEN[methode.value];
+    felderEl.innerHTML = (m.mitLoesungsmittel
+      ? `<label>Lösungsmittel <select id="s-lm">${daten.kryoskopie_loesungsmittel.map((l, i) => `<option value="${i}" ${l.name === 'Cyclohexan' ? 'selected' : ''}>${esc(l.name)} (K_f = ${zahl(l.Kf)} K·kg/mol)</option>`).join('')}</select></label>` : '')
+      + m.felder.map(([id, text, bsp]) => `<label>${esc(text)} <input type="text" inputmode="decimal" id="s-${id}" value="${bsp}"></label>`).join('');
+    erg.innerHTML = '<p class="muted">Beispielwerte sind eingetragen – ersetze sie durch deine Messwerte.</p>';
+  }
+
+  function tabelle(liste, spalte, einheit, nk = 2) {
+    return `<table class="treffer"><tr><th>Vorschlag</th><th>Literatur</th><th>Abweichung</th></tr>${liste.map(t => `
+      <tr><td>${esc(t.name)}${t.formel ? ' (' + esc(t.formel) + ')' : ''}</td><td>${zahl(t[spalte], nk)} ${einheit}</td>
+      <td class="${Math.abs(t.abw) <= 3 ? 'ok' : Math.abs(t.abw) <= 8 ? 'mittel' : 'bad'}">${t.abw >= 0 ? '+' : ''}${zahl(t.abw, 1)} %</td></tr>`).join('')}</table>`
+      + (liste.length > 1 && Math.abs(Math.abs(liste[0].abw) - Math.abs(liste[1].abw)) < 1
+        ? `<p class="feedback bad">${esc(liste[0].name)} und ${esc(liste[1].name)} liegen fast gleich nah – diese Messung allein kann sie nicht unterscheiden. Nutze einen weiteren Messwert (z. B. Dichte, Brechungsindex, Schmelzpunkt).</p>` : '');
+  }
+
+  function auswerten() {
+    const w = id => parseZahl(document.getElementById('s-' + id).value);
+    const R = 8.314;
+    try {
+      if (methode.value === 'kryoskopie') {
+        const lm = daten.kryoskopie_loesungsmittel[Number(document.getElementById('s-lm').value)];
+        const [ms, mlm, dT] = [w('ms'), w('mlm'), w('dT')];
+        if (![ms, mlm, dT].every(x => x > 0)) throw new Error();
+        const M = lm.Kf * ms / (dT * mlm / 1000);
+        erg.innerHTML = `<p><strong>Molare Masse:</strong> M = K_f · m(Stoff) / (ΔT · m(LM)) = ${zahl(lm.Kf)} · ${zahl(ms)} g / (${zahl(dT)} K · ${zahl(mlm / 1000, 4)} kg) = <strong>${zahl(M, 1)} g/mol</strong></p>
+          ${tabelle(treffer(daten.molare_massen, M, 'M'), 'M', 'g/mol')}
+          <p class="muted">Achtung: Salze zerfallen in Ionen (van-'t-Hoff-Faktor i), dann erscheint M um den Faktor i zu klein.</p>`;
+      } else if (methode.value === 'dampfdruck') {
+        const T1 = w('t1') + 273.15, T2 = w('t2') + 273.15, p1 = w('p1'), p2 = w('p2');
+        if (![p1, p2].every(x => x > 0) || T1 === T2) throw new Error();
+        const dH = R * Math.log(p2 / p1) / (1 / T1 - 1 / T2);
+        const Tb = 1 / (1 / T1 - R / dH * Math.log(101.325 / p1));
+        const liste = treffer(daten.fluessigkeiten, Tb, 'Tb');
+        erg.innerHTML = `<p><strong>Verdampfungsenthalpie</strong> (Clausius-Clapeyron): ΔH_v = R · ln(p₂/p₁) / (1/T₁ − 1/T₂) = <strong>${zahl(dH / 1000, 1)} kJ/mol</strong></p>
+          <p><strong>Normalsiedepunkt</strong> (p = 101,325 kPa): T_b = <strong>${zahl(Tb, 1)} K</strong> (${zahl(Tb - 273.15, 1)} °C)</p>
+          ${tabelle(liste, 'Tb', 'K', 1)}
+          <p class="muted">Vergleich ΔH_v der Vorschläge: ${liste.map(t => `${esc(t.name)} ${zahl(t.dHvap, 1)} kJ/mol`).join(' · ')}. ΔH_v hängt etwas von der Temperatur ab – bei Messungen weit unter dem Siedepunkt liegt der Wert meist höher als der Literaturwert am Siedepunkt.</p>`;
+      } else {
+        const nm = w('nm');
+        if (!(nm > 0)) throw new Error();
+        const liste = methode.value === 'aas' ? daten.aas_linien : daten.uvvis_spezies;
+        erg.innerHTML = `${tabelle(treffer(liste, nm, 'nm'), 'nm', 'nm', 1)}
+          <p class="muted">${methode.value === 'aas'
+            ? 'Hier sind nur die Hauptresonanzlinien hinterlegt. Viele Elemente haben weitere Linien – im Zweifel das Lampen-Datenblatt prüfen.'
+            : 'UV/Vis-Banden sind breit und hängen von Lösungsmittel, pH und Liganden ab. Die Vorschläge sind grobe Richtwerte.'}</p>`;
+      }
+    } catch {
+      erg.innerHTML = '<p class="feedback bad">Bitte alle Felder mit gültigen, positiven Zahlen füllen.</p>';
+    }
+  }
+
+  methode.addEventListener('change', felderZeigen);
+  document.getElementById('s-los').addEventListener('click', auswerten);
+  felderZeigen();
+}
+
 // ---------- Navigation ----------
 
-const WERKZEUGE = { molekuele: molekuelseite, titration: titrationsseite };
+const WERKZEUGE = { molekuele: molekuelseite, titration: titrationsseite, stoffsuche: stoffsuchseite };
 
 async function route() {
   const id = location.hash.replace(/^#\/?/, '');
