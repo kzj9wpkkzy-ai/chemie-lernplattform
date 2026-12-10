@@ -23,6 +23,7 @@ Die Plattform bietet:
 | Säuren, Basen & Puffer | 5 |
 | Analytik: Photometrie & Kalibrierung | 6 |
 | Physikalische Chemie | 6 |
+| Praktikum: Calciumbestimmung mit EDTA (echte Messdaten) | 8 |
 | Laborrechnen: Fehlerfortpflanzung | 6 |
 
 **Interaktive Werkzeuge**
