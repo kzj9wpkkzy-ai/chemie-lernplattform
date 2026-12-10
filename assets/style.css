@@ -49,3 +49,6 @@ select { font: inherit; padding: 7px 8px; border: 1px solid var(--line); border-
 .treffer td.ok { color: var(--ok); font-weight: 600; }
 .treffer td.mittel { color: #bf8700; font-weight: 600; }
 .treffer td.bad { color: var(--bad); }
+.quellen ul { padding-left: 20px; margin: 6px 0; }
+.quellen li { margin: 4px 0; }
+textarea { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
