@@ -1,0 +1,77 @@
+{
+  "modul": "Stöchiometrie & Konzentrationen",
+  "einleitung": "Stoffmengen, Massenanteile, Ausbeuten und Konzentrationen. Molare Massen: Fe 55,845; O 15,999; Ca 40,078; C 12,011; N 14,007; H 1,008; Cl 35,45 g/mol.",
+  "aufgaben": [
+    {
+      "id": "st-01",
+      "titel": "Massenanteil in einem Oxid",
+      "text": "Hämatit besteht aus Fe₂O₃.",
+      "frage": "Wie groß ist der Massenanteil von Eisen in Fe₂O₃ in Prozent?",
+      "antwort": 69.94,
+      "einheit": "%",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "M(Fe₂O₃) = 2 · 55,845 + 3 · 15,999 = 159,687 g/mol.",
+        "Masse Eisen pro Mol: 2 · 55,845 = 111,69 g.",
+        "w(Fe) = 111,69 / 159,687 ≈ 0,6994 = 69,94 %."
+      ]
+    },
+    {
+      "id": "st-02",
+      "titel": "Ausbeute beim Kalkbrennen",
+      "text": "10,0 g Calciumcarbonat werden erhitzt: CaCO₃ → CaO + CO₂. Man erhält 5,20 g CaO. M(CaCO₃) = 100,09 g/mol, M(CaO) = 56,08 g/mol.",
+      "frage": "Wie groß ist die Ausbeute in Prozent?",
+      "antwort": 92.8,
+      "einheit": "%",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "n(CaCO₃) = 10,0 g / 100,09 g/mol ≈ 0,0999 mol.",
+        "Laut Gleichung entsteht gleich viel CaO: theoretisch m(CaO) = 0,0999 mol · 56,08 g/mol ≈ 5,60 g.",
+        "Ausbeute = 5,20 g / 5,60 g ≈ 0,928 = 92,8 %."
+      ]
+    },
+    {
+      "id": "st-03",
+      "titel": "Limitierender Reaktant",
+      "text": "28,0 g N₂ reagieren mit 5,00 g H₂ nach N₂ + 3 H₂ → 2 NH₃. M(N₂) = 28,014 g/mol, M(H₂) = 2,016 g/mol, M(NH₃) = 17,031 g/mol.",
+      "frage": "Wie viel Gramm NH₃ entstehen höchstens?",
+      "antwort": 28.16,
+      "einheit": "g",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "n(N₂) = 28,0 / 28,014 ≈ 1,000 mol; n(H₂) = 5,00 / 2,016 ≈ 2,480 mol.",
+        "Für 1,000 mol N₂ bräuchte man 3,000 mol H₂ – es sind nur 2,480 mol da. H₂ ist limitierend.",
+        "n(NH₃) = 2/3 · 2,480 mol ≈ 1,653 mol.",
+        "m(NH₃) = 1,653 mol · 17,031 g/mol ≈ 28,16 g."
+      ]
+    },
+    {
+      "id": "st-04",
+      "titel": "Konzentration einer konzentrierten Säure",
+      "text": "Konzentrierte Salzsäure hat einen Massenanteil von 37 % HCl und eine Dichte von 1,18 g/mL. M(HCl) = 36,46 g/mol.",
+      "frage": "Wie groß ist die Stoffmengenkonzentration in mol/L?",
+      "antwort": 11.97,
+      "einheit": "mol/L",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Betrachte 1 L Lösung: Masse = 1180 g.",
+        "Davon HCl: 0,37 · 1180 g = 436,6 g.",
+        "n(HCl) = 436,6 g / 36,46 g/mol ≈ 11,97 mol, also c ≈ 12,0 mol/L."
+      ]
+    },
+    {
+      "id": "st-05",
+      "titel": "Konzentration aus einer Titration",
+      "text": "20,00 mL Natronlauge unbekannter Konzentration werden mit Salzsäure c = 0,1000 mol/L titriert. Verbrauch bis zum Äquivalenzpunkt: 18,45 mL.",
+      "frage": "Wie groß ist c(NaOH)?",
+      "antwort": 0.09225,
+      "einheit": "mol/L",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "NaOH + HCl → NaCl + H₂O, Stoffmengenverhältnis 1 : 1.",
+        "n(HCl) = 0,1000 mol/L · 0,01845 L = 1,845 mmol = n(NaOH).",
+        "c(NaOH) = 1,845 mmol / 20,00 mL = 0,09225 mol/L."
+      ]
+    }
+  ]
+}
