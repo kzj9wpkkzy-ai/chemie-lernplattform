@@ -1,0 +1,10 @@
+{
+  "module": [
+    {
+      "id": "fehlerfortpflanzung",
+      "titel": "Fehlerfortpflanzung & Messunsicherheit",
+      "beschreibung": "Unsicherheiten von Summen, Quotienten, Potenzen und Mittelwerten – wie im Praktikum.",
+      "datei": "fehlerfortpflanzung.json"
+    }
+  ]
+}
