@@ -1,0 +1,14 @@
+{
+  "id": "kuerzel-nummer",
+  "titel": "Kurzer, aussagekräftiger Titel",
+  "text": "Aufgabenstellung mit allen nötigen Werten, Einheiten und Unsicherheiten. Dezimalkomma verwenden, z. B. 0,250 mol.",
+  "frage": "Was genau soll berechnet werden?",
+  "antwort": 0.0,
+  "einheit": "mol/L",
+  "toleranz_rel": 0.03,
+  "schritte": [
+    "Schritt 1: Welche Formel brauche ich und warum?",
+    "Schritt 2: Werte einsetzen.",
+    "Schritt 3: Ergebnis mit Einheit und sinnvoll gerundet."
+  ]
+}
