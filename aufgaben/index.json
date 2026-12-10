@@ -4,73 +4,372 @@
       "id": "allgemein-anorganisch",
       "titel": "Allgemeine & anorganische Chemie",
       "beschreibung": "Oxidationszahlen, Redoxgleichungen, Elektronenkonfiguration, VSEPR und Löslichkeit.",
-      "datei": "allgemein-anorganisch.json"
+      "datei": "allgemein-anorganisch.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: Oxidationszahl",
+          "url": "https://de.wikipedia.org/wiki/Oxidationszahl",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Redoxreaktion",
+          "url": "https://de.wikipedia.org/wiki/Redoxreaktion",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: VSEPR-Modell",
+          "url": "https://de.wikipedia.org/wiki/VSEPR-Modell",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Löslichkeit",
+          "url": "https://de.wikipedia.org/wiki/L%C3%B6slichkeit",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "OpenStax Chemistry 2e – Kap. 6–7: Elektronenstruktur, Bindung und Molekülgeometrie (engl.)",
+          "url": "https://openstax.org/details/books/chemistry-2e",
+          "lizenz": "CC BY 4.0"
+        }
+      ]
     },
     {
       "id": "stoechiometrie",
       "titel": "Stöchiometrie & Konzentrationen",
       "beschreibung": "Massenanteile, Ausbeuten, limitierende Reaktanten und Titrationen.",
-      "datei": "stoechiometrie.json"
+      "datei": "stoechiometrie.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: Stöchiometrie",
+          "url": "https://de.wikipedia.org/wiki/St%C3%B6chiometrie",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Stoffmengenkonzentration",
+          "url": "https://de.wikipedia.org/wiki/Stoffmengenkonzentration",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Ausbeute (Chemie)",
+          "url": "https://de.wikipedia.org/wiki/Ausbeute_%28Chemie%29",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Titration",
+          "url": "https://de.wikipedia.org/wiki/Titration",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "OpenStax Chemistry 2e – Kap. 3–4: Stoffmengen und Stöchiometrie (engl.)",
+          "url": "https://openstax.org/details/books/chemistry-2e",
+          "lizenz": "CC BY 4.0"
+        }
+      ]
     },
     {
       "id": "saeuren-basen",
       "titel": "Säuren, Basen & Puffer",
       "beschreibung": "pH-Werte schwacher Säuren und Basen, Puffer und Äquivalenzpunkte.",
-      "datei": "saeuren-basen.json"
+      "datei": "saeuren-basen.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: Puffer (Chemie)",
+          "url": "https://de.wikipedia.org/wiki/Puffer_%28Chemie%29",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Henderson-Hasselbalch-Gleichung",
+          "url": "https://de.wikipedia.org/wiki/Henderson-Hasselbalch-Gleichung",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Titration",
+          "url": "https://de.wikipedia.org/wiki/Titration",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "OpenStax Chemistry 2e – Kap. 14: Säure-Base-Gleichgewichte (engl.)",
+          "url": "https://openstax.org/details/books/chemistry-2e",
+          "lizenz": "CC BY 4.0"
+        }
+      ]
     },
     {
       "id": "analytik",
       "titel": "Analytik: Photometrie & Kalibrierung",
       "beschreibung": "Lambert-Beer, Kalibriergeraden, Wiederfindung und Nachweisgrenze.",
-      "datei": "analytik.json"
+      "datei": "analytik.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: Photometrie",
+          "url": "https://de.wikipedia.org/wiki/Photometrie",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Lambert-Beersches Gesetz",
+          "url": "https://de.wikipedia.org/wiki/Lambert-Beersches_Gesetz",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Kalibrierung",
+          "url": "https://de.wikipedia.org/wiki/Kalibrierung",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Nachweisgrenze",
+          "url": "https://de.wikipedia.org/wiki/Nachweisgrenze",
+          "lizenz": "CC BY-SA 4.0"
+        }
+      ]
     },
     {
       "id": "physikalische-chemie",
       "titel": "Physikalische Chemie",
       "beschreibung": "Ideale Gase, Hess'scher Satz, Gibbs-Energie, Gleichgewicht und Kinetik.",
-      "datei": "physikalische-chemie.json"
+      "datei": "physikalische-chemie.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: Ideales Gas",
+          "url": "https://de.wikipedia.org/wiki/Ideales_Gas",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Hessscher Wärmesatz",
+          "url": "https://de.wikipedia.org/wiki/Hessscher_W%C3%A4rmesatz",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Gibbs-Energie",
+          "url": "https://de.wikipedia.org/wiki/Gibbs-Energie",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Arrhenius-Gleichung",
+          "url": "https://de.wikipedia.org/wiki/Arrhenius-Gleichung",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "OpenStax Chemistry 2e – Kap. 5, 12 und 16: Thermochemie, Kinetik, Thermodynamik (engl.)",
+          "url": "https://openstax.org/details/books/chemistry-2e",
+          "lizenz": "CC BY 4.0"
+        }
+      ]
     },
     {
       "id": "praktikum-komplexometrie",
       "titel": "Praktikum: Calciumbestimmung mit EDTA",
       "beschreibung": "Auswertung mit echten Messdaten: Mittelwert, Standardabweichung, Grubbs-Test, Calciummasse und Methodenvergleich.",
-      "datei": "praktikum-komplexometrie.json"
+      "datei": "praktikum-komplexometrie.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: Chelatometrie",
+          "url": "https://de.wikipedia.org/wiki/Chelatometrie",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Ethylendiamintetraessigsäure",
+          "url": "https://de.wikipedia.org/wiki/Ethylendiamintetraessigs%C3%A4ure",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Wasserhärte",
+          "url": "https://de.wikipedia.org/wiki/Wasserh%C3%A4rte",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Ausreißer",
+          "url": "https://de.wikipedia.org/wiki/Ausrei%C3%9Fer",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Konfidenzintervall",
+          "url": "https://de.wikipedia.org/wiki/Konfidenzintervall",
+          "lizenz": "CC BY-SA 4.0"
+        }
+      ]
     },
     {
       "id": "praktikum-aas",
       "titel": "Praktikum: Atomabsorptionsspektrometrie (AAS)",
       "beschreibung": "Kalibrierung, Probenauswertung, Störungen und Wasserhärte.",
-      "datei": "praktikum-aas.json"
+      "datei": "praktikum-aas.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: Atomabsorptionsspektrometrie",
+          "url": "https://de.wikipedia.org/wiki/Atomabsorptionsspektrometrie",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Zeeman-Effekt",
+          "url": "https://de.wikipedia.org/wiki/Zeeman-Effekt",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Kalibrierung",
+          "url": "https://de.wikipedia.org/wiki/Kalibrierung",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Wasserhärte",
+          "url": "https://de.wikipedia.org/wiki/Wasserh%C3%A4rte",
+          "lizenz": "CC BY-SA 4.0"
+        }
+      ]
     },
     {
       "id": "praktikum-uvvis",
       "titel": "Praktikum: UV/Vis-Spektroskopie (Vanadium)",
       "beschreibung": "Vanadium-Spezies, Referenzkorrektur, Lambert-Beer und Mischspektren.",
-      "datei": "praktikum-uvvis.json"
+      "datei": "praktikum-uvvis.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: UV/VIS-Spektroskopie",
+          "url": "https://de.wikipedia.org/wiki/UV/VIS-Spektroskopie",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Lambert-Beersches Gesetz",
+          "url": "https://de.wikipedia.org/wiki/Lambert-Beersches_Gesetz",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Vanadium",
+          "url": "https://de.wikipedia.org/wiki/Vanadium",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Isosbestischer Punkt",
+          "url": "https://de.wikipedia.org/wiki/Isosbestischer_Punkt",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "OpenStax Chemistry 2e – Kap. 19: Übergangsmetalle und Koordinationschemie (engl.)",
+          "url": "https://openstax.org/details/books/chemistry-2e",
+          "lizenz": "CC BY 4.0"
+        }
+      ]
     },
     {
       "id": "praktikum-entmischung",
       "titel": "Praktikum: Entmischung",
       "beschreibung": "Mischungslücke, Hebelgesetz, Mischungsentropie und kritischer Punkt.",
-      "datei": "praktikum-entmischung.json"
+      "datei": "praktikum-entmischung.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: Mischungslücke",
+          "url": "https://de.wikipedia.org/wiki/Mischungsl%C3%BCcke",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Konode",
+          "url": "https://de.wikipedia.org/wiki/Konode",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Gibbssches Paradoxon",
+          "url": "https://de.wikipedia.org/wiki/Gibbssches_Paradoxon",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Opaleszenz",
+          "url": "https://de.wikipedia.org/wiki/Opaleszenz",
+          "lizenz": "CC BY-SA 4.0"
+        }
+      ]
     },
     {
       "id": "praktikum-kryoskopie",
       "titel": "Praktikum: Kryoskopie",
       "beschreibung": "Gefrierpunktserniedrigung, molare Masse und van-'t-Hoff-Faktor.",
-      "datei": "praktikum-kryoskopie.json"
+      "datei": "praktikum-kryoskopie.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: Kryoskopie",
+          "url": "https://de.wikipedia.org/wiki/Kryoskopie",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Gefrierpunktserniedrigung",
+          "url": "https://de.wikipedia.org/wiki/Gefrierpunktserniedrigung",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Van-’t-Hoff-Faktor",
+          "url": "https://de.wikipedia.org/wiki/Van-%E2%80%99t-Hoff-Faktor",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Molare Masse",
+          "url": "https://de.wikipedia.org/wiki/Molare_Masse",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "OpenStax Chemistry 2e – Kap. 11: Lösungen und kolligative Eigenschaften (engl.)",
+          "url": "https://openstax.org/details/books/chemistry-2e",
+          "lizenz": "CC BY 4.0"
+        }
+      ]
     },
     {
       "id": "praktikum-dampfdruck",
       "titel": "Praktikum: Dampfdruck",
       "beschreibung": "Clausius-Clapeyron, Verdampfungsenthalpie, Siedepunkt und Trouton-Regel.",
-      "datei": "praktikum-dampfdruck.json"
+      "datei": "praktikum-dampfdruck.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: Dampfdruck",
+          "url": "https://de.wikipedia.org/wiki/Dampfdruck",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Clausius-Clapeyron-Gleichung",
+          "url": "https://de.wikipedia.org/wiki/Clausius-Clapeyron-Gleichung",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Verdampfungsentropie",
+          "url": "https://de.wikipedia.org/wiki/Verdampfungsentropie",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Siedepunkt",
+          "url": "https://de.wikipedia.org/wiki/Siedepunkt",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "OpenStax Chemistry 2e – Kap. 10: Flüssigkeiten, Phasenübergänge (engl.)",
+          "url": "https://openstax.org/details/books/chemistry-2e",
+          "lizenz": "CC BY 4.0"
+        }
+      ]
     },
     {
       "id": "fehlerfortpflanzung",
       "titel": "Laborrechnen: Fehlerfortpflanzung & Messunsicherheit",
       "beschreibung": "Unsicherheiten von Summen, Quotienten, Potenzen und Mittelwerten – wie im Praktikum.",
-      "datei": "fehlerfortpflanzung.json"
+      "datei": "fehlerfortpflanzung.json",
+      "quellen": [
+        {
+          "titel": "Wikipedia: Fehlerfortpflanzung",
+          "url": "https://de.wikipedia.org/wiki/Fehlerfortpflanzung",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Messunsicherheit",
+          "url": "https://de.wikipedia.org/wiki/Messunsicherheit",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Varianz (Stochastik)",
+          "url": "https://de.wikipedia.org/wiki/Varianz_%28Stochastik%29",
+          "lizenz": "CC BY-SA 4.0"
+        },
+        {
+          "titel": "Wikipedia: Konfidenzintervall",
+          "url": "https://de.wikipedia.org/wiki/Konfidenzintervall",
+          "lizenz": "CC BY-SA 4.0"
+        }
+      ]
     }
   ],
   "werkzeuge": [
@@ -88,6 +387,11 @@
       "id": "stoffsuche",
       "titel": "Stoffsuche aus Messwerten",
       "beschreibung": "Aus Kryoskopie-, Dampfdruck-, AAS- oder UV/Vis-Messwerten passende Stoffe vorschlagen lassen."
+    },
+    {
+      "id": "vergleich",
+      "titel": "Messwerte vergleichen",
+      "beschreibung": "Eigene Messreihe mit einer Referenz-Messreihe vergleichen (Mittelwert, Vertrauensbereich, t-Test)."
     }
   ]
 }
