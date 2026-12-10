@@ -37,6 +37,36 @@
       "datei": "praktikum-komplexometrie.json"
     },
     {
+      "id": "praktikum-aas",
+      "titel": "Praktikum: Atomabsorptionsspektrometrie (AAS)",
+      "beschreibung": "Kalibrierung, Probenauswertung, Störungen und Wasserhärte.",
+      "datei": "praktikum-aas.json"
+    },
+    {
+      "id": "praktikum-uvvis",
+      "titel": "Praktikum: UV/Vis-Spektroskopie (Vanadium)",
+      "beschreibung": "Vanadium-Spezies, Referenzkorrektur, Lambert-Beer und Mischspektren.",
+      "datei": "praktikum-uvvis.json"
+    },
+    {
+      "id": "praktikum-entmischung",
+      "titel": "Praktikum: Entmischung",
+      "beschreibung": "Mischungslücke, Hebelgesetz, Mischungsentropie und kritischer Punkt.",
+      "datei": "praktikum-entmischung.json"
+    },
+    {
+      "id": "praktikum-kryoskopie",
+      "titel": "Praktikum: Kryoskopie",
+      "beschreibung": "Gefrierpunktserniedrigung, molare Masse und van-'t-Hoff-Faktor.",
+      "datei": "praktikum-kryoskopie.json"
+    },
+    {
+      "id": "praktikum-dampfdruck",
+      "titel": "Praktikum: Dampfdruck",
+      "beschreibung": "Clausius-Clapeyron, Verdampfungsenthalpie, Siedepunkt und Trouton-Regel.",
+      "datei": "praktikum-dampfdruck.json"
+    },
+    {
       "id": "fehlerfortpflanzung",
       "titel": "Laborrechnen: Fehlerfortpflanzung & Messunsicherheit",
       "beschreibung": "Unsicherheiten von Summen, Quotienten, Potenzen und Mittelwerten – wie im Praktikum.",
@@ -53,6 +83,11 @@
       "id": "titration",
       "titel": "Titrationssimulator",
       "beschreibung": "Titrationskurven starker und schwacher Säuren live berechnen und Parameter verändern."
+    },
+    {
+      "id": "stoffsuche",
+      "titel": "Stoffsuche aus Messwerten",
+      "beschreibung": "Aus Kryoskopie-, Dampfdruck-, AAS- oder UV/Vis-Messwerten passende Stoffe vorschlagen lassen."
     }
   ]
 }
