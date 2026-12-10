@@ -1,0 +1,14 @@
+{
+  "datensaetze": [
+    {
+      "id": "komplexometrie-calcium",
+      "titel": "Komplexometrische Calciumbestimmung mit EDTA",
+      "json": "komplexometrie-calcium.json",
+      "csv": "komplexometrie-calcium.csv",
+      "messreihen": [
+        "erio-t",
+        "murexid"
+      ]
+    }
+  ]
+}
