@@ -1,0 +1,99 @@
+{
+  "modul": "Fehlerfortpflanzung & Messunsicherheit",
+  "einleitung": "Unabhängige Unsicherheiten werden nach Gauß kombiniert. Bei Summen und Differenzen addiert man die absoluten Unsicherheiten quadratisch, bei Produkten und Quotienten die relativen. Bei einer Potenz xⁿ wird die relative Unsicherheit mit |n| multipliziert.",
+  "aufgaben": [
+    {
+      "id": "fp-01",
+      "titel": "Summe zweier Wägungen",
+      "text": "Du wägst zwei Proben ein: m₁ = (12,50 ± 0,02) g und m₂ = (7,30 ± 0,03) g. Die Gesamtmasse ist m = m₁ + m₂.",
+      "frage": "Wie groß ist die Unsicherheit u(m) der Gesamtmasse?",
+      "antwort": 0.036,
+      "einheit": "g",
+      "toleranz_rel": 0.03,
+      "schritte": [
+        "Bei einer Summe werden die absoluten Unsicherheiten quadratisch addiert: u(m) = √(u(m₁)² + u(m₂)²).",
+        "Einsetzen: u(m) = √(0,02² + 0,03²) g = √(0,0004 + 0,0009) g = √0,0013 g.",
+        "u(m) ≈ 0,036 g, also m = (19,80 ± 0,04) g."
+      ]
+    },
+    {
+      "id": "fp-02",
+      "titel": "Konzentration einer Maßlösung",
+      "text": "In einem Messkolben werden n = (0,0250 ± 0,0002) mol NaCl gelöst und auf V = (0,2500 ± 0,0005) L aufgefüllt.",
+      "frage": "Wie groß ist die Unsicherheit u(c) der Konzentration c = n/V?",
+      "antwort": 0.000825,
+      "einheit": "mol/L",
+      "toleranz_rel": 0.03,
+      "schritte": [
+        "Konzentration: c = 0,0250 mol / 0,2500 L = 0,1000 mol/L.",
+        "Bei einem Quotienten addiert man die relativen Unsicherheiten quadratisch: u(c)/c = √((u(n)/n)² + (u(V)/V)²).",
+        "Relative Unsicherheiten: u(n)/n = 0,0002/0,0250 = 0,008 und u(V)/V = 0,0005/0,2500 = 0,002.",
+        "u(c)/c = √(0,008² + 0,002²) = √0,000068 ≈ 0,00825.",
+        "u(c) = 0,00825 · 0,1000 mol/L ≈ 0,000825 mol/L, also c = (0,1000 ± 0,0008) mol/L."
+      ]
+    },
+    {
+      "id": "fp-03",
+      "titel": "Dichte eines Feststoffs",
+      "text": "Ein Feststoff hat die Masse m = (25,00 ± 0,05) g und verdrängt V = (10,0 ± 0,1) mL Wasser.",
+      "frage": "Wie groß ist die Unsicherheit u(ρ) der Dichte ρ = m/V?",
+      "antwort": 0.0255,
+      "einheit": "g/mL",
+      "toleranz_rel": 0.03,
+      "schritte": [
+        "Dichte: ρ = 25,00 g / 10,0 mL = 2,500 g/mL.",
+        "Relative Unsicherheiten: u(m)/m = 0,05/25,00 = 0,002 und u(V)/V = 0,1/10,0 = 0,01.",
+        "u(ρ)/ρ = √(0,002² + 0,01²) = √0,000104 ≈ 0,0102.",
+        "u(ρ) = 0,0102 · 2,500 g/mL ≈ 0,0255 g/mL, also ρ = (2,50 ± 0,03) g/mL.",
+        "Merke: Die Volumenmessung dominiert – die Waage zu verbessern bringt hier kaum etwas."
+      ]
+    },
+    {
+      "id": "fp-04",
+      "titel": "Volumen eines Würfels (Potenz)",
+      "text": "Ein Kristall ist näherungsweise ein Würfel mit der Kantenlänge a = (2,00 ± 0,01) cm. Sein Volumen ist V = a³ = 8,00 cm³.",
+      "frage": "Wie groß ist die Unsicherheit u(V) des Volumens?",
+      "antwort": 0.12,
+      "einheit": "cm³",
+      "toleranz_rel": 0.03,
+      "schritte": [
+        "Bei einer Potenz V = aⁿ gilt: u(V)/V = |n| · u(a)/a.",
+        "u(a)/a = 0,01/2,00 = 0,005.",
+        "u(V)/V = 3 · 0,005 = 0,015.",
+        "u(V) = 0,015 · 8,00 cm³ = 0,12 cm³, also V = (8,00 ± 0,12) cm³.",
+        "Achtung: V = a · a · a darf man nicht wie drei unabhängige Größen behandeln – sonst käme fälschlich √3 statt 3 heraus."
+      ]
+    },
+    {
+      "id": "fp-05",
+      "titel": "Konzentration aus Lambert-Beer",
+      "text": "Eine Probe hat die Extinktion A = 0,450 ± 0,005 in einer Küvette mit d = (1,00 ± 0,01) cm. Der Extinktionskoeffizient ε = 1200 L/(mol·cm) gilt als exakt.",
+      "frage": "Wie groß ist die Unsicherheit u(c) der Konzentration c = A/(ε·d) in µmol/L?",
+      "antwort": 5.6,
+      "einheit": "µmol/L",
+      "toleranz_rel": 0.03,
+      "schritte": [
+        "Konzentration: c = 0,450 / (1200 L/(mol·cm) · 1,00 cm) = 3,75 · 10⁻⁴ mol/L = 375 µmol/L.",
+        "ε ist exakt und trägt nichts bei. Relative Unsicherheiten: u(A)/A = 0,005/0,450 ≈ 0,0111 und u(d)/d = 0,01/1,00 = 0,01.",
+        "u(c)/c = √(0,0111² + 0,01²) ≈ 0,0149.",
+        "u(c) = 0,0149 · 375 µmol/L ≈ 5,6 µmol/L, also c = (375 ± 6) µmol/L."
+      ]
+    },
+    {
+      "id": "fp-06",
+      "titel": "Mittelwert einer Titrationsreihe",
+      "text": "Bei fünf Titrationen werden folgende Verbräuche abgelesen: 10,12 mL; 10,08 mL; 10,15 mL; 10,10 mL; 10,05 mL.",
+      "frage": "Wie groß ist die Standardabweichung des Mittelwerts s(x̄)?",
+      "antwort": 0.017,
+      "einheit": "mL",
+      "toleranz_rel": 0.03,
+      "schritte": [
+        "Mittelwert: x̄ = (10,12 + 10,08 + 10,15 + 10,10 + 10,05) mL / 5 = 10,10 mL.",
+        "Abweichungen vom Mittelwert: +0,02; −0,02; +0,05; 0,00; −0,05 mL. Quadratsumme: 0,0058 mL².",
+        "Standardabweichung der Einzelwerte: s = √(0,0058 / (5 − 1)) mL ≈ 0,0381 mL.",
+        "Standardabweichung des Mittelwerts: s(x̄) = s / √5 ≈ 0,017 mL.",
+        "Ergebnis: V = (10,10 ± 0,02) mL (n = 5)."
+      ]
+    }
+  ]
+}
