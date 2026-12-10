@@ -1,0 +1,87 @@
+{
+  "modul": "Praktikum: Entmischung binärer Flüssigkeiten",
+  "einleitung": "Mischungslücke, kritischer Entmischungspunkt, Mischungsthermodynamik und Hebelgesetz. Die Zahlenwerte sind selbst gewählte Beispielwerte. R = 8,314 J/(mol·K).",
+  "aufgaben": [
+    {
+      "id": "em-01",
+      "titel": "Hebelgesetz",
+      "text": "Ein Gemisch mit insgesamt 2,0 mol und dem Stoffmengenanteil x_B = 0,45 zerfällt bei einer bestimmten Temperatur in zwei Phasen mit x_B(α) = 0,15 und x_B(β) = 0,80.",
+      "frage": "Wie viel Mol befinden sich in der Phase α?",
+      "antwort": 1.077,
+      "einheit": "mol",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Hebelgesetz: n_α · (x − x_α) = n_β · (x_β − x).",
+        "Mit n_α + n_β = n folgt: n_α = n · (x_β − x) / (x_β − x_α).",
+        "n_α = 2,0 mol · (0,80 − 0,45) / (0,80 − 0,15) = 2,0 · 0,35 / 0,65 ≈ 1,077 mol.",
+        "Die Phase, deren Zusammensetzung näher an der Gesamtzusammensetzung liegt, ist die größere – wie bei einer Wippe."
+      ]
+    },
+    {
+      "id": "em-02",
+      "titel": "Ideale Mischungsentropie",
+      "text": "1 mol einer idealen Mischung entsteht aus zwei Komponenten mit x₁ = x₂ = 0,5.",
+      "frage": "Wie groß ist die Mischungsentropie Δ_mix S?",
+      "antwort": 5.76,
+      "einheit": "J/K",
+      "toleranz_rel": 0.01,
+      "schritte": [
+        "Δ_mix S = −n · R · (x₁ ln x₁ + x₂ ln x₂).",
+        "= −1 mol · 8,314 J/(mol·K) · 2 · 0,5 · ln 0,5.",
+        "= 8,314 · ln 2 J/K ≈ 5,76 J/K. Sie ist immer positiv – Mischen ist entropisch begünstigt."
+      ]
+    },
+    {
+      "id": "em-03",
+      "titel": "Kritische Temperatur der regulären Lösung",
+      "text": "Für eine reguläre Lösung gilt Δ_mix H = W · x₁ · x₂ mit dem Wechselwirkungsparameter W = 5,0 kJ/mol. Eine Mischungslücke existiert unterhalb T_c = W / (2R).",
+      "frage": "Wie groß ist die obere kritische Entmischungstemperatur T_c?",
+      "antwort": 300.7,
+      "einheit": "K",
+      "toleranz_rel": 0.005,
+      "schritte": [
+        "T_c = W / (2R) = 5000 J/mol / (2 · 8,314 J/(mol·K)).",
+        "T_c ≈ 300,7 K, also etwa 27,5 °C.",
+        "Oberhalb von T_c überwiegt der Entropiegewinn, die Komponenten mischen sich vollständig."
+      ]
+    },
+    {
+      "id": "em-04",
+      "typ": "auswahl",
+      "titel": "Was bedeutet die Trübung?",
+      "text": "Eine klare Mischung wird langsam abgekühlt. Bei einer bestimmten Temperatur wird sie plötzlich trüb.",
+      "frage": "Was passiert in diesem Moment?",
+      "optionen": [
+        "Eine Komponente beginnt zu verdampfen.",
+        "Die Mischung erreicht die Binodale und zerfällt in zwei flüssige Phasen; die feinen Tröpfchen streuen Licht.",
+        "Eine Komponente gefriert.",
+        "Es läuft eine chemische Reaktion ab."
+      ],
+      "antwort_index": 1,
+      "schritte": [
+        "Beim Überschreiten der Phasengrenze bilden sich Tröpfchen der zweiten Phase.",
+        "Unterschiedliche Brechungsindizes der Phasen führen zu Lichtstreuung – die Lösung erscheint trüb.",
+        "Die Trübungstemperaturen verschiedener Zusammensetzungen ergeben zusammen die Entmischungskurve."
+      ]
+    },
+    {
+      "id": "em-05",
+      "typ": "auswahl",
+      "titel": "Kritische Opaleszenz",
+      "text": "Nahe dem kritischen Entmischungspunkt schimmert die Probe milchig-bläulich, auch schon kurz bevor die eigentliche Trübung einsetzt.",
+      "frage": "Woran liegt das?",
+      "optionen": [
+        "An großen Dichte- bzw. Konzentrationsschwankungen in der Nähe des kritischen Punkts, die Licht stark streuen.",
+        "An Verunreinigungen im Glas.",
+        "An einer Fluoreszenz einer Komponente.",
+        "An Luftblasen, die beim Kühlen entstehen."
+      ],
+      "antwort_index": 0,
+      "schritte": [
+        "Am kritischen Punkt kostet es fast keine Energie, die Zusammensetzung lokal zu ändern.",
+        "Es entstehen große, schwankende Bereiche unterschiedlicher Zusammensetzung.",
+        "Diese streuen Licht stark – das nennt man kritische Opaleszenz."
+      ]
+    }
+  ]
+}
