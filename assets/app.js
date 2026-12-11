@@ -49,33 +49,74 @@ function ladeSkript(src) {
 
 // ---------- Startseite ----------
 
+const KACHELN = {
+  'allgemein-anorganisch': ['Ac', 1, ''], 'stoechiometrie': ['St', 2, ''], 'saeuren-basen': ['pH', 3, ''],
+  'analytik': ['An', 4, ''], 'physikalische-chemie': ['Pc', 5, ''], 'fehlerfortpflanzung': ['Δx', 6, 'amber'],
+  'praktikum-komplexometrie': ['Ca', 20, 'teal'], 'praktikum-aas': ['As', 21, 'teal'], 'praktikum-uvvis': ['V', 23, 'teal'],
+  'praktikum-entmischung': ['Em', 24, 'teal'], 'praktikum-kryoskopie': ['Kr', 25, 'teal'], 'praktikum-dampfdruck': ['Dd', 26, 'teal'],
+  'molekuele': ['3D', 30, 'amber'], 'titration': ['Ti', 31, 'amber'], 'stoffsuche': ['Ss', 32, 'amber'], 'vergleich': ['Vg', 33, 'amber']
+};
+function kachel(id, titel) {
+  const [s, z, farbe] = KACHELN[id] || [titel.slice(0, 2), '', ''];
+  return `<div class="kachel ${farbe}"><span class="z">${z}</span><span class="s">${esc(s)}</span></div>`;
+}
+
 async function startseite() {
   const { module, werkzeuge = [] } = await ladeJson('aufgaben/index.json');
+  const anzahl = await Promise.all(module.map(m => ladeJson('aufgaben/' + m.datei).then(d => d.aufgaben.length).catch(() => 0)));
+  const summe = anzahl.reduce((a, b) => a + b, 0);
+  const karte = (m, i, n) => {
+    const geloest = Object.keys(fortschritt(m.id)).length;
+    const anteil = n ? Math.round(geloest / n * 100) : 0;
+    return `<a class="card modulkarte rise" style="--i:${i}" href="#/${esc(m.id)}">
+      ${kachel(m.id, m.titel)}
+      <div style="flex:1">
+        <h3>${esc(m.titel.replace(/^Praktikum: /, ''))}</h3>
+        <p>${esc(m.beschreibung)}</p>
+        <div class="balken" title="${anteil} % gelöst"><i style="width:${anteil}%"></i></div>
+        <div class="meta">${n} Aufgaben${geloest ? ` · ${geloest} gelöst` : ''}</div>
+      </div></a>`;
+  };
+  const grundlagen = [], praktikum = [];
+  module.forEach((m, i) => (m.id.startsWith('praktikum-') ? praktikum : grundlagen).push([m, anzahl[i]]));
+
   app.innerHTML = `
-    <h1>Chemie interaktiv lernen</h1>
-    <p class="lead">Übungsaufgaben mit sofortigem Feedback, Schritt-für-Schritt-Lösungen und interaktive Werkzeuge – von Studierenden für Studierende.</p>
-    <h2 class="abschnitt">Übungsmodule</h2>
-    ${module.map(m => {
-      const n = Object.keys(fortschritt(m.id)).length;
-      return `
-      <div class="card">
-        <h2><a href="#/${esc(m.id)}">${esc(m.titel)}</a></h2>
-        <p class="muted">${esc(m.beschreibung)}${n ? ` · <strong>${n} gelöst</strong>` : ''}</p>
-      </div>`;
-    }).join('')}
-    <h2 class="abschnitt">Interaktive Werkzeuge</h2>
-    <div class="grid">
-    ${werkzeuge.map(w => `
-      <div class="card">
-        <h2><a href="#/werkzeug/${esc(w.id)}">${esc(w.titel)}</a></h2>
-        <p class="muted">${esc(w.beschreibung)}</p>
-      </div>`).join('')}
+    <section class="glass hero rise">
+      <div class="eyebrow">Open Source · von Studierenden für Studierende</div>
+      <h1>Chemie interaktiv lernen</h1>
+      <p class="lead">Übungsaufgaben mit sofortigem Feedback und Schritt-für-Schritt-Lösungen, Praktikumsversuche mit echten Referenzdaten und Werkzeuge, die rechnen, simulieren und vergleichen.</p>
+      <div class="kennzahlen">
+        <span class="pille"><b>${module.length}</b>Module</span>
+        <span class="pille"><b>${summe}</b>Aufgaben</span>
+        <span class="pille"><b>${werkzeuge.length}</b>Werkzeuge</span>
+      </div>
+      <div class="row">
+        <button id="los">Jetzt üben</button>
+        <a class="knopf" href="https://github.com/kzj9wpkkzy-ai/chemie-lernplattform/blob/main/docs/erster-beitrag.md">Mitmachen</a>
+      </div>
+      <div class="hero-kachel glass"><span class="z">6</span><span class="s">C</span><span class="n">Chemie · 12,011</span></div>
+    </section>
+
+    <div class="abschnitt-kopf" id="grundlagen"><div><div class="eyebrow">Teil 1</div><h2>Grundlagen</h2></div><span class="muted">Theorie & Rechnen</span></div>
+    <div class="grid">${grundlagen.map(([m, n], i) => karte(m, i, n)).join('')}</div>
+
+    <div class="abschnitt-kopf"><div><div class="eyebrow">Teil 2</div><h2>Praktikum</h2></div><span class="muted">Versuche & Auswertung</span></div>
+    <div class="grid">${praktikum.map(([m, n], i) => karte(m, i, n)).join('')}</div>
+
+    <div class="abschnitt-kopf"><div><div class="eyebrow">Teil 3</div><h2>Werkzeuge</h2></div><span class="muted">Simulieren & Vergleichen</span></div>
+    <div class="grid">${werkzeuge.map((w, i) => `
+      <a class="card modulkarte rise" style="--i:${i}" href="#/werkzeug/${esc(w.id)}">
+        ${kachel(w.id, w.titel)}
+        <div><h3>${esc(w.titel)}</h3><p>${esc(w.beschreibung)}</p></div></a>`).join('')}
     </div>
-    <div class="card">
+
+    <div class="card glass" style="margin-top:36px">
+      <div class="eyebrow">Mitmachen</div>
       <h2>Dein Thema fehlt?</h2>
-      <p class="muted">Die Plattform lebt von Beiträgen. Neue Aufgaben schreiben geht ohne Programmierkenntnisse.
+      <p class="muted">Die Plattform lebt von Beiträgen. Neue Aufgaben schreiben geht ohne Programmierkenntnisse – und eigene Messreihen kannst du als Referenz beisteuern.
       <a href="https://github.com/kzj9wpkkzy-ai/chemie-lernplattform/blob/main/docs/erster-beitrag.md">So machst du mit →</a></p>
     </div>`;
+  document.getElementById('los').addEventListener('click', () => document.getElementById('grundlagen').scrollIntoView({ behavior: 'smooth' }));
 }
 
 // ---------- Übungsmodule ----------
@@ -114,6 +155,7 @@ async function modulseite(modulId) {
 
   app.innerHTML = `
     <a href="#" class="back">← Übersicht</a>
+    <div class="eyebrow">${m.id.startsWith('praktikum-') ? 'Praktikum' : 'Grundlagen'} · ${daten.aufgaben.length} Aufgaben</div>
     <h1>${esc(daten.modul)}</h1>
     <p class="lead">${esc(daten.einleitung || '')}</p>
     <p class="progress" id="progress">${geloest} von ${daten.aufgaben.length} Aufgaben gelöst</p>
